@@ -33,20 +33,22 @@ npm run build
 npm run start
 ```
 
-## Uploading to GitHub
+## Uploading & Making It Live on GitHub Pages
 
-1. Extract `touch-abroad-website-github.zip` into a clean folder.
-2. Initialize Git and commit:
+1. Extract `touch-abroad-website-github.zip` into a clean local folder.
+   - Make sure **all folders** (`src/`, `public/`, `.github/`, `supabase/`) and root files are included—not just root config files.
+2. Push to GitHub using Git (recommended, so folders upload automatically):
    ```bash
    git init
    git add .
-   git commit -m "Initial commit: Touch Abroad website"
-   ```
-3. Add your GitHub remote and push:
-   ```bash
+   git commit -m "Deploy Touch Abroad website to GitHub Pages"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
+   git remote add origin https://github.com/touchabroad0001/websitedemo.git
+   git push -u origin main --force
    ```
+   *(If uploading in the GitHub browser UI instead of Git CLI, drag and drop the entire extracted `src`, `public`, `.github`, and `supabase` folders together onto the upload area rather than selecting individual files.)*
+3. In your GitHub repository, open **Settings → Pages**:
+   - Under **Build and deployment → Source**, select **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` will build the static Next.js export automatically and publish the live site to `https://touchabroad0001.github.io/websitedemo/`.
 
 See [INDEX.md](INDEX.md) for the complete file-by-file directory index and [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel & CRM deployment instructions.

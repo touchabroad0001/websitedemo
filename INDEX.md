@@ -1,11 +1,12 @@
 # Project File Index (`touch-abroad-website-github.zip`)
 
-This archive contains all source files, media assets, PDF course brochures, and configuration needed for GitHub and production deployment (`node_modules/`, `.next/`, `.data/`, `next-env.d.ts`, and `*.tsbuildinfo` are excluded via `.gitignore`).
+This archive contains all source files, media assets, PDF course brochures, GitHub Pages deployment workflow, and configuration needed for GitHub (`node_modules/`, `.next/`, `.data/`, `out/`, `next-env.d.ts`, and `*.tsbuildinfo` are excluded via `.gitignore`).
 
-## 1. Root Configuration & Documentation
+## 1. Root Configuration, Workflow & Documentation
 | File | Purpose |
 | :--- | :--- |
-| `.env.example` | Environment variable template (`NEXT_PUBLIC_SITE_URL`, GA4/GTM/Meta/Ads/Clarity IDs, `CRM_WEBHOOK_URL`). |
+| `.github/workflows/deploy.yml` | GitHub Actions workflow to build static export (`./out`) and deploy to GitHub Pages. |
+| `.env.example` | Environment variable template (`NEXT_PUBLIC_SITE_URL`, analytics IDs, `CRM_WEBHOOK_URL`, `NEXT_PUBLIC_FORM_ENDPOINT`). |
 | `.gitignore` | Ignores `node_modules/`, `.next/`, `out/`, `.env*`, `.data/`, build info, and `.zip` archives. |
 | `DEPLOYMENT.md` | Local setup, Vercel hosting, analytics, and CRM webhook integration guide. |
 | `INDEX.md` | Complete index of all files packaged for GitHub. |
@@ -55,12 +56,15 @@ This archive contains all source files, media assets, PDF course brochures, and 
 | `src/components/Navbar.tsx` | Floating frosted-glass navigation bar with logo, hover dropdown for Programs We Advise, and mobile drawer. |
 | `src/components/ProgramsExplorer.tsx` | Searchable, filterable grid of all 6 Ontario career pathways with unique course thumbnails. |
 | `src/components/Reveal.tsx` | Scroll-triggered reveal animation wrapper honoring reduced motion. |
+| `src/components/ThankYouContent.tsx` | Client-side confirmation message reading URL query parameters cleanly in static export. |
+| `src/components/ContactConsultationForm.tsx` | Client-side wrapper reading optional `?program=` query params for the consultation form. |
 
 ## 4. Data, Types, Utilities & Database (`src/data/`, `src/lib/`, `src/types/`, `supabase/`)
 | File | Description |
 | :--- | :--- |
 | `src/data/siteData.ts` | Single source of truth for site config, Mississauga contact details, Google reviews, 6 courses, FAQs, and 6 SEO blog articles. |
 | `src/types/site.ts` | TypeScript interfaces for courses, blog posts, Google reviews, FAQs, leads, and site configuration. |
+| `src/lib/paths.ts` | Helper resolving `NEXT_PUBLIC_BASE_PATH` for images and PDFs on subpath deployments such as `/websitedemo`. |
 | `src/lib/storage.ts` | Local `.data/leads.json` persistence and optional CRM webhook forwarding helper. |
 | `src/lib/tracking.ts` | UTM query capture and consent-gated conversion event dispatchers. |
 | `src/lib/validation.ts` | Input sanitization, email/phone regex checks, and in-memory rate limiter. |
