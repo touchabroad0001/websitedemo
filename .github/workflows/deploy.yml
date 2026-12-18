@@ -47,7 +47,7 @@ jobs:
       - name: Remove API routes for static export
         run: rm -rf src/app/api
 
-           - name: Build static export with Next.js
+      - name: Build static export with Next.js
         env:
           GITHUB_PAGES: "true"
           NEXT_PUBLIC_BASE_PATH: "/${{ github.event.repository.name }}"
