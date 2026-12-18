@@ -47,12 +47,12 @@ jobs:
       - name: Remove API routes for static export
         run: rm -rf src/app/api
 
-      - name: Build static export with Next.js
+           - name: Build static export with Next.js
         env:
           GITHUB_PAGES: "true"
-          NEXT_PUBLIC_BASE_PATH: "${{ steps.configure-pages.outputs.base_path }}"
+          NEXT_PUBLIC_BASE_PATH: "/${{ github.event.repository.name }}"
           NEXT_PUBLIC_STATIC_EXPORT: "true"
-          NEXT_PUBLIC_SITE_URL: "${{ steps.configure-pages.outputs.base_url }}"
+          NEXT_PUBLIC_SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
         run: npm run build
 
       - name: Upload artifact
