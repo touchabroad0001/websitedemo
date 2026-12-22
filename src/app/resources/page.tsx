@@ -74,8 +74,8 @@ export default function ResourcesPage() {
             Resources, Blogs &amp; FAQs
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-midnight/80 sm:text-base">
-            Practical blog articles and breakdowns on Ontario vocational schedules, TSSA
-            G3/G2 pathways, NACC PSW rules, and practicum clearance timelines.
+            Practical blog articles and breakdowns on Ontario career pathways, TSSA
+            G3/G2 licensing, NACC PSW rules, and practicum clearance steps.
           </p>
         </div>
 

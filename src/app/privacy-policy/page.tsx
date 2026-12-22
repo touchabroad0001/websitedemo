@@ -23,9 +23,8 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-lg font-bold text-navy">1. Information We Collect</h2>
               <p className="mt-1">
-                When you book a consultation, submit a course enquiry, or request a
-                brochure, we collect contact information (name, email, phone),
-                educational history, current immigration/permit category solely for
+                When you book a consultation or submit a course enquiry, we collect
+                contact information (name, email, phone), educational history, current immigration/permit category solely for
                 program eligibility matching, and optional campaign attribution
                 parameters (UTM tags).
               </p>

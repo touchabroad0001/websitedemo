@@ -113,48 +113,30 @@ export const SITE_DATA: SiteData = {
       shortTitle: "Early Childhood Education Assistant (ECEA)",
       category: "Early Childhood Education",
       location: "Mississauga, ON, Canada",
-      duration: "3 Months (12 Weeks Total)",
-      durationWeeks: 12,
-      hoursBreakdown: "8 Weeks Online Theory + 4 Weeks (40 Hours) Unpaid Practicum Placement",
-      deliveryMode: "Online Weekend Theory + In-Person Practicum",
-      credentialBadge: "Practicum Placement Included",
+      duration: "Discussed in Consultation",
+      durationWeeks: 0,
+      hoursBreakdown: "Online Theory • With or Without Practicum Placement",
+      deliveryMode: "Online Theory + Optional Practicum",
+      credentialBadge: "With or Without Placement",
       tuitionNote:
-        "Contact a Touch Abroad admissions advisor for current tuition fees and payment schedule details.",
+        "Contact a Touch Abroad admissions advisor for current tuition fees and payment details.",
       overview:
-        "A 12-week weekend-friendly program in Mississauga, ON, combining 8 weeks of structured online theory modules with a 4-week (40-hour) unpaid practicum placement.",
+        "An Early Childhood Education Assistant career pathway based in Mississauga, ON, combining structured online theory modules with the choice to enrol with or without a childcare practicum—making it accessible for learners both inside and outside Ontario.",
       highlights: [
-        "8 weeks online theory across 4 modules (2 weeks per module)",
-        "4 weeks (40 hours) unpaid practicum placement",
-        "10 hours every week (two 5-hour class blocks on weekends)",
-        "Mix of synchronous learning and self-study with weekly online tests",
-        "Flexible Morning (9:00 AM – 2:00 PM) or Evening (4:00 PM – 9:00 PM) batch options",
+        "Structured online early childhood theory modules",
+        "Choose with or without practicum placement",
+        "Accessible outside Ontario (no-placement option)",
       ],
-      scheduleOptions: [
-        {
-          label: "Weekend Morning Block",
-          timing: "9:00 AM – 2:00 PM (Weekends)",
-          details: [
-            "10 hours per week (5 hours per class block)",
-            "Mix of synchronous online learning and self-study",
-          ],
-        },
-        {
-          label: "Weekend Evening Block",
-          timing: "4:00 PM – 9:00 PM (Weekends)",
-          details: [
-            "10 hours per week (5 hours per class block)",
-            "Weekly online assessment every week",
-          ],
-        },
-      ],
+      scheduleOptions: [],
       curriculum: [
         {
-          title: "Theory Portion (Weeks 1–8)",
-          detail: "4 online modules (2 weeks per module) with weekly online assessments.",
+          title: "Online Theory Portion",
+          detail: "4 structured online early childhood modules with weekly online assessments.",
         },
         {
-          title: "Practicum Placement (Weeks 9–12)",
-          detail: "4 weeks (40 hours total) unpaid practicum placement.",
+          title: "Practicum Placement (Optional Track)",
+          detail:
+            "Choose the with-placement track for supervised early learning experience, or the without-placement track if residing outside Ontario.",
         },
       ],
       eligibility: [
@@ -162,7 +144,7 @@ export const SITE_DATA: SiteData = {
         "Permanent Residents",
         "Canadian Citizens",
         "Refugees",
-        "Work Permit / Applied Status",
+        "Work Permit / Applied Status (Authorization Letter)",
         "Visitors",
         "Study Permit holders",
       ],
@@ -173,16 +155,9 @@ export const SITE_DATA: SiteData = {
         "10th & 12th Grade Documentation",
         "Canadian Study Transcripts (if applicable)",
       ],
-      placementDocuments: [
-        "VSC: Vulnerable Sector Check",
-        "CPR: CPR Level C Certificate",
-        "Mask Fit: Mask Fit Certificate",
-      ],
-      placementDeadline:
-        "Mandatory: All placement documents must be submitted within 30–40 days of enrolment.",
       assessmentRules: [
         "Weekly online assessments across all 4 theory modules.",
-        "Mandatory completion of 40-hour unpaid practicum placement and clearance documents.",
+        "If selecting the with-placement track, completion of the practicum placement and clearance documents is required.",
       ],
       careerOpportunities: [
         "Early Childhood Education Assistant (verify provincial/employer requirements)",
@@ -190,11 +165,10 @@ export const SITE_DATA: SiteData = {
       ],
       imageUrl: "/images/program-ecea.jpg",
       imagePosition: "object-[50%_42%]",
-      brochureUrl: "/brochures/ecea-course-overview.pdf",
       featured: true,
       seoTitle: "ECEA Early Childhood Education Assistant",
       seoDescription:
-        "3-month (12-week) ECEA program in Mississauga: 8 weeks weekend online theory + 40-hour practicum. Explore eligibility and apply with Touch Abroad.",
+        "Early Childhood Education Assistant (ECEA) pathway: structured online theory with or without childcare practicum—accessible across and outside Ontario.",
     },
     {
       id: "course-psw",
@@ -203,10 +177,10 @@ export const SITE_DATA: SiteData = {
       shortTitle: "Personal Support Worker (PSW)",
       category: "Healthcare & Community",
       location: "Ontario, Canada",
-      duration: "Approx. 5.5 Months",
-      durationWeeks: 24,
-      hoursBreakdown: "3.5 Months Online Theory + 2 Months Unpaid Co-op Placement",
-      deliveryMode: "Live Online Theory (Fri–Sun) + 3 In-Person Visits + Co-op",
+      duration: "Discussed in Consultation",
+      durationWeeks: 0,
+      hoursBreakdown: "Live Online Theory + Practical Training + Long-Term Care Co-op",
+      deliveryMode: "Live Online Theory + Practical Labs + Co-op",
       credentialBadge: "NACC Exam Pathway",
       tuitionNote:
         "Contact a Touch Abroad admissions advisor for current tuition fees and payment schedule details.",
@@ -216,52 +190,33 @@ export const SITE_DATA: SiteData = {
         "N95 mask fit testing",
         "COVID-19 dose/vaccination, if required",
         "First Aid and CPR Level C (Intermediate/Standard)",
-        "Estimated total additional cost: $400 (separate from course fees)",
       ],
       overview:
         "Designed for students who want to work in long-term care supporting residents who are mostly 65 years of age or older. Helps prepare for the NACC exam and is recognized in every Canadian province except Quebec.",
       highlights: [
-        "3.5-month live online theory classes (no recorded sessions) on Fri, Sat & Sun",
-        "Only 3 in-person visits required: 1 orientation + 2 instructor-scheduled lab classes",
-        "2 months unpaid co-op placement (5 days/week, morning or afternoon shifts)",
-        "Helps prepare for the NACC exam (200 MCQs, 65% pass mark, 3 attempts)",
+        "Live online instruction with structured PDF study material",
+        "Long-term care co-op placement & NACC exam pathway",
         "Recognized across every Canadian province except Quebec",
       ],
-      scheduleOptions: [
-        {
-          label: "Morning Theory Batch (Fri, Sat, Sun)",
-          timing: "9:00 AM – 12:00 PM",
-          details: [
-            "Live online attendance required (no recorded sessions)",
-            "Plus 3 mandatory in-person visits (orientation + 2 lab classes)",
-          ],
-        },
-        {
-          label: "Evening Theory Batch (Fri, Sat, Sun)",
-          timing: "5:00 PM – 8:00 PM (approx.)",
-          details: [
-            "Live online attendance required (no recorded sessions)",
-            "Co-op shifts: Morning (7:00 AM – 3:00 PM) or Afternoon (3:00 PM – 11:00 PM), 5 days/week",
-          ],
-        },
-      ],
+      scheduleOptions: [],
       curriculum: [
         {
-          title: "Online Theory Portion (3.5 Months)",
-          detail: "Live Friday–Sunday classes with PDF study material provided; no recorded sessions.",
+          title: "Live Online Theory Portion",
+          detail: "Live online classes with PDF study material provided; no recorded sessions.",
         },
         {
-          title: "In-Person Orientation & Labs (3 Visits)",
-          detail: "One orientation visit and two lab class visits as scheduled by the instructor.",
+          title: "Practical Training Component",
+          detail: "Guided orientation and hands-on skills sessions — details reviewed in consultation.",
         },
         {
-          title: "Unpaid Co-op Placement (2 Months)",
+          title: "Co-op Placement in Long-Term Care",
           detail:
-            "5 days/week morning or afternoon shifts in long-term care; location may be approx. 1–1.5 hours away by car. Earlier document submission provides more placement options.",
+            "Placements are arranged near your postal code. Earlier document submission provides more placement options.",
         },
       ],
       eligibility: [
         "Work Permit holders (valid for 1.5+ years for PR purposes; open work permit)",
+        "Work Permit / Applied Status (Authorization Letter)",
         "Proof of PR application",
         "Canadian Citizens",
         "Refugee status",
@@ -281,17 +236,8 @@ export const SITE_DATA: SiteData = {
         "Passport (front and back pages)",
         "IELTS / PTE / CELPIP results (expired results accepted if not more than 3 years old)",
         "Proof of Status in Canada (Work permit, Proof of PR application, Canadian citizenship, or Refugee status)",
-        "Email, Phone number, Address, Batch preference, and Payment screenshots",
+        "Email, Phone number, Address, and Payment screenshots",
       ],
-      placementDocuments: [
-        "Medical examination",
-        "Vulnerable Sector Check (accepted from Ontario only)",
-        "N95 mask fit testing",
-        "COVID-19 dose/vaccination (if required)",
-        "First Aid and CPR Level C (Intermediate/Standard)",
-      ],
-      placementDeadline:
-        "Placement documents should be submitted within 45 days of enrollment. Inform placement team upfront if arranging your own co-op.",
       assessmentRules: [
         "200 multiple-choice questions (PDF study material provided).",
         "Three attempts only.",
@@ -304,11 +250,10 @@ export const SITE_DATA: SiteData = {
       ],
       imageUrl: "/images/program-psw.jpg",
       imagePosition: "object-[50%_25%]",
-      brochureUrl: "/brochures/personal-support-worker-psw.pdf",
       featured: true,
       seoTitle: "Personal Support Worker (PSW) Program | Ontario",
       seoDescription:
-        "5.5-month PSW program with 3.5 months weekend online theory, 3 in-person visits, 2-month co-op, and NACC exam prep. Review strict eligibility & apply via Touch Abroad.",
+        "PSW career pathway in Ontario with live online theory, clinical co-op placement, and NACC exam prep. Review strict eligibility & apply via Touch Abroad.",
     },
     {
       id: "course-pharmacy",
@@ -317,49 +262,31 @@ export const SITE_DATA: SiteData = {
       shortTitle: "Pharmacy Assistant",
       category: "Healthcare & Community",
       location: "Mississauga, ON, Canada",
-      duration: "3 Months (12 Weeks Total)",
-      durationWeeks: 12,
-      hoursBreakdown: "8 Weeks Online Theory + 4 Weeks (40 Hours) Unpaid Practicum Placement",
-      deliveryMode: "Online Weekend Theory + Kroll Software + Practicum",
+      duration: "Discussed in Consultation",
+      durationWeeks: 0,
+      hoursBreakdown: "Online Theory + Kroll Software • With or Without Placement",
+      deliveryMode: "Online Theory + Kroll Software + Optional Practicum",
       credentialBadge: "Kroll / TELUS Health Training",
       tuitionNote:
-        "Contact a Touch Abroad admissions advisor for current tuition fees and payment schedule details.",
+        "Contact a Touch Abroad admissions advisor for current tuition fees and payment details.",
       overview:
-        "A 12-week weekend program in Mississauga, ON, equipping students with foundational pharmacy assistant skills alongside Kroll Pharmacy Management Software resources provided through TELUS Health.",
+        "A Pharmacy Assistant career pathway equipping students with foundational dispensary skills alongside Kroll Pharmacy Management Software resources provided through TELUS Health—available with or without a supervised practicum placement so students outside Ontario can also enrol.",
       highlights: [
-        "Kroll Pharmacy Management Software training resources via TELUS Health",
-        "8 weeks online theory (4 modules, 2 weeks per module) + weekly online tests",
-        "4 weeks (40 hours) unpaid practicum placement",
-        "10 hours every week on weekends (5 hours per class block)",
-        "Morning (9:00 AM – 2:00 PM) or Evening (4:00 PM – 9:00 PM) timing options",
+        "Kroll Pharmacy Software training via TELUS Health",
+        "Choose with or without practicum placement",
+        "Accessible outside Ontario (no-placement option)",
       ],
-      scheduleOptions: [
-        {
-          label: "Weekend Morning Block",
-          timing: "9:00 AM – 2:00 PM (Weekends)",
-          details: [
-            "10 hours per week (5 hours per class block)",
-            "Mix of synchronous learning and self-study",
-          ],
-        },
-        {
-          label: "Weekend Evening Block",
-          timing: "4:00 PM – 9:00 PM (Weekends)",
-          details: [
-            "10 hours per week (5 hours per class block)",
-            "Weekly online assessments included",
-          ],
-        },
-      ],
+      scheduleOptions: [],
       curriculum: [
         {
-          title: "Theory & Kroll Software Training (Weeks 1–8)",
+          title: "Theory & Kroll Software Training",
           detail:
-            "4 modules (2 weeks per module) with Kroll Pharmacy Management Software resources via TELUS Health and weekly online tests.",
+            "4 online modules with Kroll Pharmacy Management Software resources via TELUS Health and weekly online tests.",
         },
         {
-          title: "Practicum Placement (Weeks 9–12)",
-          detail: "4 weeks (40 hours total) unpaid practicum placement.",
+          title: "Practicum Placement (Optional Track)",
+          detail:
+            "Choose the with-placement track for supervised retail/community pharmacy experience, or the without-placement track if located outside Ontario.",
         },
       ],
       eligibility: [
@@ -367,7 +294,7 @@ export const SITE_DATA: SiteData = {
         "Permanent Residents",
         "Canadian Citizens",
         "Refugees",
-        "Work Permit / Applied Status",
+        "Work Permit / Applied Status (Authorization Letter)",
         "Visitors",
         "Study Permit holders",
       ],
@@ -378,27 +305,19 @@ export const SITE_DATA: SiteData = {
         "10th & 12th Grade Documentation",
         "Canadian Study Transcripts (if applicable)",
       ],
-      placementDocuments: [
-        "VSC: Vulnerable Sector Check",
-        "CPR: CPR Level C Certificate",
-        "Mask Fit: Mask Fit Certificate",
-      ],
-      placementDeadline:
-        "Mandatory: All placement documents need to be sent within 30–40 days of enrolment.",
       assessmentRules: [
-        "Weekly online assessments throughout the 8-week theory portion.",
-        "40-hour unpaid practicum placement completion.",
+        "Weekly online assessments throughout the theory portion.",
+        "If choosing the with-placement track, completion of the pharmacy practicum placement is required.",
       ],
       careerOpportunities: [
         "Pharmacy Assistant in retail or community pharmacies (verify employer requirements)",
       ],
       imageUrl: "/images/program-pharmacy-assistant.jpg",
       imagePosition: "object-[50%_20%]",
-      brochureUrl: "/brochures/pharmacy-assistant-course-overview.pdf",
       featured: true,
       seoTitle: "Pharmacy Assistant Program | Mississauga",
       seoDescription:
-        "12-week Pharmacy Assistant program featuring Kroll Pharmacy Management Software training via TELUS Health and a 40-hour practicum.",
+        "Pharmacy Assistant program featuring Kroll Pharmacy Management Software training via TELUS Health—available with or without a practicum placement for students inside and outside Ontario.",
     },
     {
       id: "course-gas-g3",
@@ -407,46 +326,29 @@ export const SITE_DATA: SiteData = {
       shortTitle: "Gas Technician - G3",
       category: "Skilled Trades & HVAC",
       location: "Mississauga, ON, Canada",
-      duration: "3 Months (Weekdays) or 4–4.5 Months (Weekends)",
-      durationWeeks: 10,
-      hoursBreakdown: "250 Total Hours (230 hrs Theory | 20 hrs Practical) • 9 Modules • 3 Lab Classes",
-      deliveryMode: "Online Theory + In-Person Labs & Exams",
+      duration: "Discussed in Consultation",
+      durationWeeks: 0,
+      hoursBreakdown: "TSSA G3 Theory Modules + Practical Lab Assessment",
+      deliveryMode: "Online Theory + Practical Labs & Exams",
       credentialBadge: "G3 — TSSA Approved",
       tuitionNote:
         "Contact a Touch Abroad admissions advisor for current tuition fees and payment schedule details.",
       overview:
-        "A G3-TSSA Approved foundational gas technician training program in Mississauga, ON, offering flexible Weekday (10-week) and Weekend (4 to 4.5-month) formats.",
+        "A G3-TSSA Approved foundational gas technician training program in Mississauga, ON, combining structured online theory with hands-on practical lab training and assessments.",
       highlights: [
-        "G3-TSSA Approved certification pathway (Technical Standards and Safety Authority)",
-        "250 total hours: 230 hours theory + 20 hours practical across 9 modules",
-        "Choice of Weekday evenings (3-month course) or Weekends (4–4.5 months)",
-        "Gateway credential required before advancing to Gas Technician G2",
+        "G3 — TSSA Approved certification pathway",
+        "9 foundational theory modules + practical training",
+        "Required gateway credential before Gas Technician G2",
       ],
-      scheduleOptions: [
-        {
-          label: "Option 1: Weekdays (3-Month Course / 10 Weeks)",
-          timing: "Mon–Fri, 5:00 PM – 10:00 PM (Online)",
-          details: [
-            "Lab Classes: Wednesdays (In-Person)",
-            "In-Person Exam / Assessment: Fridays",
-          ],
-        },
-        {
-          label: "Option 2: Weekends (4 to 4.5-Month Course)",
-          timing: "Sat & Sun, 8:00 AM – 3:30 PM",
-          details: [
-            "Every alternate Saturday / Sunday: students attend in-person lab classes and tests",
-          ],
-        },
-      ],
+      scheduleOptions: [],
       curriculum: [
         {
-          title: "9 Core Theory Modules (230 Hours)",
-          detail: "Delivered online via structured weekday evening or weekend blocks.",
+          title: "9 Core Theory Modules",
+          detail: "Delivered online via structured instructional modules.",
         },
         {
-          title: "3 Practical Lab Sessions (20 Hours)",
-          detail: "Hands-on lab training and in-person assessments.",
+          title: "Practical Lab Component",
+          detail: "Hands-on lab training and practical assessments.",
         },
       ],
       eligibility: [
@@ -454,7 +356,7 @@ export const SITE_DATA: SiteData = {
         "Permanent Residents",
         "Canadian Citizens",
         "Refugees",
-        "Work Permit / Applied Status",
+        "Work Permit / Applied Status (Authorization Letter)",
         "Visitors",
         "Study Permit holders",
       ],
@@ -467,7 +369,7 @@ export const SITE_DATA: SiteData = {
       ],
       assessmentRules: [
         "75% minimum score required to pass assessments.",
-        "Retake Policy: If the first attempt is unsuccessful, a second attempt is required.",
+        "Retake Policy: If the first attempt is unsuccessful, a second attempt is needed to pass.",
         "75% attendance is mandatory for course completion — attendance below 75% makes the student ineligible for the TSSA exam.",
       ],
       careerOpportunities: [
@@ -476,11 +378,10 @@ export const SITE_DATA: SiteData = {
       ],
       imageUrl: "/images/program-gas-g3.jpg",
       imagePosition: "object-[50%_40%]",
-      brochureUrl: "/brochures/gas-technician-g3-overview.pdf",
       featured: true,
       seoTitle: "Gas Technician G3 (TSSA Approved)",
       seoDescription:
-        "250-hour G3 TSSA-approved Gas Technician program in Mississauga with weekday and weekend schedules.",
+        "G3 TSSA-approved Gas Technician program in Mississauga. Review eligibility, documents, and TSSA exam rules.",
     },
     {
       id: "course-gas-g2",
@@ -489,53 +390,43 @@ export const SITE_DATA: SiteData = {
       shortTitle: "Gas Technician - G2",
       category: "Skilled Trades & HVAC",
       location: "Mississauga, ON, Canada",
-      duration: "5 Months (21 Weeks / 500 Hours)",
-      durationWeeks: 21,
-      hoursBreakdown: "15 Modules | 20 Lab Classes — 400 hrs Theory | 100 hrs Practical",
-      deliveryMode: "Online Theory (Mon–Fri Evenings) + Monday Labs + Friday Exams",
+      duration: "Discussed in Consultation",
+      durationWeeks: 0,
+      hoursBreakdown: "Advanced TSSA G2 Theory Modules + Practical Lab Assessment",
+      deliveryMode: "Online Theory + Practical Labs & Exams",
       credentialBadge: "G2 — TSSA Approved (Advanced)",
       tuitionNote:
         "Contact a Touch Abroad admissions advisor for current tuition fees and payment schedule details.",
       overview:
-        "An advanced G2 — TSSA Approved program (G2 > G3 Advanced) in Mississauga, ON, spanning 500 hours across 15 modules and 20 hands-on lab classes to prepare graduates for full HVAC and gas service careers.",
+        "An advanced G2 — TSSA Approved program (G2 > G3 Advanced) in Mississauga, ON, spanning 15 advanced modules and hands-on lab training to prepare graduates for full HVAC and gas service careers.",
       highlights: [
-        "G2 — TSSA Approved (Technical Standards and Safety Authority), G2 > G3 Advanced level",
-        "500 hours total: 400 hours theory + 100 hours practical across 15 modules",
-        "20 hands-on lab classes on Mondays + in-person assessments on Fridays",
-        "Requires valid G3 license for enrolment",
+        "G2 — TSSA Approved advanced HVAC pathway",
+        "15 advanced gas systems modules + practical labs",
+        "Prepares graduates for residential & commercial gas service",
       ],
-      scheduleOptions: [
-        {
-          label: "Evening Hybrid Schedule (5 Months / 21 Weeks)",
-          timing: "Mon–Fri, 5:00 PM – 10:00 PM (Online Classes)",
-          details: [
-            "Lab Classes: Mondays (In-Person)",
-            "In-Person Exam / Assessment: Fridays",
-          ],
-        },
-      ],
+      scheduleOptions: [],
       curriculum: [
         {
-          title: "15 Advanced Modules (400 Hours Theory)",
-          detail: "Comprehensive evening online instruction covering advanced gas systems and codes.",
+          title: "15 Advanced Theory Modules",
+          detail: "Comprehensive online instruction covering advanced gas systems and codes.",
         },
         {
-          title: "20 Practical Lab Classes (100 Hours)",
-          detail: "Monday in-person practical sessions and Friday assessments.",
+          title: "Practical Lab & Assessment Component",
+          detail: "Hands-on practical training and licensing exam preparation.",
         },
       ],
       eligibility: [
-        "Valid G3 License required",
+        "Valid G3 License or G3 course completion letter required",
         "Work Permit holders",
         "Permanent Residents",
         "Canadian Citizens",
         "Refugees",
-        "Applied Status",
+        "Work Permit / Applied Status (Authorization Letter)",
         "Visitors",
         "Study Permit holders",
       ],
       documentsRequired: [
-        "Valid G3 License",
+        "Valid G3 License or G3 course completion letter",
         "Passport",
         "PR Card (if applicable)",
         "Email ID",
@@ -543,7 +434,7 @@ export const SITE_DATA: SiteData = {
         "Canadian Study transcripts (if applicable)",
       ],
       assessmentRules: [
-        "75% minimum score required (if first attempt is unsuccessful, a second attempt is required).",
+        "75% minimum score required to pass assessments (if the first attempt is unsuccessful, a second attempt is needed to pass).",
         "75% attendance is mandatory — attendance below 75% makes the student ineligible for the TSSA exam.",
       ],
       careerOpportunities: [
@@ -558,11 +449,10 @@ export const SITE_DATA: SiteData = {
       ],
       imageUrl: "/images/program-gas-g2.jpg",
       imagePosition: "object-[50%_30%]",
-      brochureUrl: "/brochures/gas-technician-g2-overview.pdf",
       featured: true,
       seoTitle: "Gas Technician G2 (TSSA Approved)",
       seoDescription:
-        "500-hour advanced G2 TSSA-approved Gas Technician program in Mississauga. View eligibility, G3 prerequisite, and career roles.",
+        "Advanced G2 TSSA-approved Gas Technician program in Mississauga. View eligibility, G3 prerequisite, and career roles.",
     },
     {
       id: "course-hydronic",
@@ -571,43 +461,33 @@ export const SITE_DATA: SiteData = {
       shortTitle: "Hydronic Heating System (Heated Driveway)",
       category: "Skilled Trades & HVAC",
       location: "Ontario, Canada",
-      duration: "1 Month (4 Weeks Total / 40 Hours)",
-      durationWeeks: 4,
-      hoursBreakdown: "30 Hours Online Theory + 5 Hours Mid Lab + 5 Hours Final Test",
-      deliveryMode: "Weekend Online Theory + 2 Mandatory In-Person Visits",
-      credentialBadge: "40-Hour Weekend Certificate",
+      duration: "Discussed in Consultation",
+      durationWeeks: 0,
+      hoursBreakdown: "Online Theory + Hands-On Practical Lab & Final Assessment",
+      deliveryMode: "Online Theory + Practical Lab Assessment",
+      credentialBadge: "Skilled Trade Certificate",
       tuitionNote:
         "Contact a Touch Abroad admissions advisor for current tuition fees and payment schedule details.",
       overview:
-        "Build the practical fundamentals of electric heating and snow-melting systems, including indoor and outdoor heated flooring, driveways, installation, controls, and maintenance in an intensive 4-week weekend certificate.",
+        "Build the practical fundamentals of electric heating and snow-melting systems, including indoor and outdoor heated flooring, driveways, installation, controls, and maintenance.",
       highlights: [
-        "Compact 1-month (4 weeks / 40 hours) weekend program",
-        "30 hours online theory + 5-hour mid-course lab + 5-hour final in-person test",
-        "Only 2 in-person visits required in total",
-        "Covers indoor/outdoor heated flooring, heated driveways, controls, and maintenance",
+        "Focused Hydronic & Electric Heating trade certificate",
+        "Combines online theory with hands-on practical training",
+        "Covers heated flooring, driveways & snow-melt controls",
       ],
-      scheduleOptions: [
-        {
-          label: "Weekend Schedule (4 Weeks)",
-          timing: "Saturday & Sunday, 8:00 AM – 1:00 PM (5 Hours/Day)",
-          details: [
-            "30 hours online theory",
-            "2 mandatory in-person visits: 5-hour mid-course lab & 5-hour end-of-course test",
-          ],
-        },
-      ],
+      scheduleOptions: [],
       curriculum: [
         {
-          title: "Theory Portion (30 Hours Online)",
+          title: "Online Theory Portion",
           detail: "Fundamentals of electric heating, snow-melting systems, controls, and maintenance.",
         },
         {
-          title: "Mid-Course Practical Lab (5 Hours In-Person)",
-          detail: "First mandatory in-person visit for hands-on heated flooring & driveway controls.",
+          title: "Mid-Course Practical Lab",
+          detail: "Hands-on training on heated flooring and driveway control systems.",
         },
         {
-          title: "Final Practical & Written Test (5 Hours In-Person)",
-          detail: "Second mandatory in-person visit at the end of the 4-week course.",
+          title: "Final Practical & Written Assessment",
+          detail: "Comprehensive final practical and written competency test.",
         },
       ],
       eligibility: [
@@ -615,7 +495,7 @@ export const SITE_DATA: SiteData = {
         "Permanent Residents",
         "Canadian Citizens",
         "Refugees",
-        "Work Permit / Applied Status",
+        "Work Permit / Applied Status (Authorization Letter)",
         "Visitors",
         "Study Permit holders",
       ],
@@ -627,8 +507,8 @@ export const SITE_DATA: SiteData = {
         "Canadian Study Documentation (if applicable)",
       ],
       assessmentRules: [
-        "Students must maintain a minimum of 75% attendance across the 40-hour program.",
-        "Includes the 2 mandatory in-person visits for the mid-course lab and final test.",
+        "Students must maintain a minimum of 75% attendance across the program.",
+        "Mandatory completion of practical lab and final written/practical assessments.",
       ],
       careerOpportunities: [
         "Hydronic & Electric Heated Flooring Installation Support",
@@ -636,11 +516,10 @@ export const SITE_DATA: SiteData = {
       ],
       imageUrl: "/images/program-hydronic.jpg",
       imagePosition: "object-[50%_78%]",
-      brochureUrl: "/brochures/hydronic-heating-system-certificate.pdf",
       featured: true,
       seoTitle: "Hydronic Heating System Certificate | Heated Driveway Program",
       seoDescription:
-        "1-month (40-hour) Hydronic Heating & Heated Driveway Certificate: 30 hours weekend online theory plus 2 mandatory in-person lab & test visits.",
+        "Hydronic Heating & Heated Driveway Certificate in Ontario: online theory plus hands-on practical training and final competency assessment.",
     },
   ],
   faqs: [
@@ -650,15 +529,15 @@ export const SITE_DATA: SiteData = {
       sortOrder: 1,
       question: "Who is eligible to enrol in Touch Abroad featured programs?",
       answer:
-        "ECEA, Pharmacy Assistant, Gas Technician (G3 & G2), and Hydronic Heating accept Work Permit holders, Permanent Residents, Citizens, Refugees, Work Permit / Applied Status, Visitors, and Study Permit holders (with G2 additionally requiring a valid G3 license). PSW has stricter rules: it accepts open Work Permits with 1.5+ years validity (for PR purposes), PR applicants, Citizens, and Refugees, and does not accept Visitors, closed/dummy/bridging work permits, or permits under 1.5 years.",
+        "ECEA, Pharmacy Assistant, Gas Technician (G3 & G2), and Hydronic Heating accept Work Permit holders, Permanent Residents, Citizens, Refugees, Work Permit / Applied Status (Authorization Letter), Visitors, and Study Permit holders (with G2 additionally requiring a valid G3 license or G3 course completion letter).",
     },
     {
       id: "faq-2",
       category: "Programs",
       sortOrder: 2,
-      question: "Are classes available on weekends or evenings for working students?",
+      question: "How does Touch Abroad help me select the right program?",
       answer:
-        "Yes. ECEA and Pharmacy Assistant programs run on weekends (Morning 9:00 AM–2:00 PM or Evening 4:00 PM–9:00 PM). PSW theory runs Friday–Sunday (Morning 9:00 AM–12:00 PM or Evening ~5:00 PM–8:00 PM). Gas Technician G3 offers both weekday evening (5:00 PM–10:00 PM) and weekend (8:00 AM–3:30 PM) options, while G2 runs Mon–Fri evenings (5:00 PM–10:00 PM) and Hydronic Heating runs Sat–Sun (8:00 AM–1:00 PM).",
+        "Book a free 1-on-1 consultation with a Touch Abroad admissions advisor to review your academic transcripts, Canadian permit eligibility, program durations, practical/lab visit requirements, and career goals privately.",
     },
     {
       id: "faq-3",
@@ -666,7 +545,7 @@ export const SITE_DATA: SiteData = {
       sortOrder: 3,
       question: "What placement clearance documents are required and when are they due?",
       answer:
-        "For ECEA and Pharmacy Assistant, you must submit a Vulnerable Sector Check (VSC), CPR Level C Certificate, and Mask Fit Certificate within 30–40 days of enrolment. For PSW, medical exam, Ontario-only VSC, N95 mask fit, COVID-19 dose (if required), and First Aid & CPR Level C (estimated ~$400 additional cost) should be submitted within 45 days of enrolment.",
+        "For ECEA and Pharmacy Assistant, you must submit a Vulnerable Sector Check (VSC), CPR Level C Certificate, and Mask Fit Certificate within 30–40 days of enrolment. For PSW, medical exam, Ontario-only VSC, N95 mask fit, COVID-19 dose (if required), and First Aid & CPR Level C clearances should be submitted within 45 days of enrolment.",
     },
     {
       id: "faq-4",
@@ -674,7 +553,7 @@ export const SITE_DATA: SiteData = {
       sortOrder: 4,
       question: "What are the attendance and passing requirements for Gas Technician G3 & G2?",
       answer:
-        "Both Gas Technician G3 and G2 require a minimum 75% passing score (with a second attempt required if the first attempt is unsuccessful) and mandatory 75% attendance. Attendance below 75% makes the student ineligible for the TSSA exam.",
+        "Both Gas Technician G3 and G2 require mandatory 75% attendance and a minimum passing score of 75%. If the first exam attempt is unsuccessful, a second attempt is needed to pass, and attendance below 75% makes a student ineligible for the TSSA exam.",
     },
     {
       id: "faq-5",
@@ -682,7 +561,7 @@ export const SITE_DATA: SiteData = {
       sortOrder: 5,
       question: "Do I need a G3 license before enrolling in Gas Technician G2?",
       answer:
-        "Yes. Enrolment in the advanced Gas Technician - G2 program explicitly requires a valid G3 license alongside standard identification and academic documents.",
+        "Not necessarily. Students who have completed their G3 course but have not yet taken the G3 exam can still enrol in Gas Technician - G2 by submitting a G3 course completion letter issued by their previous college or training institute (or a valid G3 license).",
     },
     {
       id: "faq-6",
@@ -708,9 +587,9 @@ export const SITE_DATA: SiteData = {
       imageAlt:
         "HVAC digital dual-port manometer, brass gas pressure regulator, copper and black-iron fittings, and safety glasses over a technical blueprint",
       seoTitle:
-        "Gas Technician G3 to G2 Pathway in Ontario (250 vs. 500 Hours & TSSA Rules)",
+        "Gas Technician G3 to G2 Pathway in Ontario (Licensing & TSSA Rules)",
       seoDescription:
-        "Complete guide to advancing from Gas Technician G3 to G2 in Ontario: compare hours, weekday vs. weekend schedules, 75% TSSA attendance rules, and HVAC career paths.",
+        "Complete guide to advancing from Gas Technician G3 to G2 in Ontario: theory vs. practical focus, 75% TSSA attendance rules, and HVAC career paths.",
       keywords: [
         "Gas Technician G3 Ontario",
         "Gas Technician G2 Ontario",
@@ -719,10 +598,10 @@ export const SITE_DATA: SiteData = {
         "HVAC technician training Ontario",
       ],
       excerpt:
-        "Compare hours, weekday vs. weekend schedules, 75% TSSA attendance benchmarks, and HVAC career roles across G3 and G2 programs.",
+        "Compare G3 foundational licensing, G2 advanced scope, 75% TSSA attendance benchmarks, and HVAC career roles across Ontario.",
       keyTakeaways: [
-        "Gas Technician G3 is the 250-hour foundational TSSA-approved entry credential before G2.",
-        "Gas Technician G2 spans 500 hours (400 theory + 100 practical) and requires a valid G3 license at enrolment.",
+        "Gas Technician G3 is the foundational TSSA-approved entry credential required before G2.",
+        "Gas Technician G2 builds across 15 advanced modules and requires a valid G3 license or a G3 course completion letter at enrolment.",
         "Both G3 and G2 enforce a 75% mandatory attendance rule and a 75% minimum passing mark for TSSA exam eligibility.",
       ],
       sections: [
@@ -730,7 +609,7 @@ export const SITE_DATA: SiteData = {
           heading: "Why Ontario Gas Technicians Start with G3 Before Advancing to G2",
           paragraphs: [
             "In Ontario, natural gas and HVAC licensing follows the Technical Standards and Safety Authority (TSSA) progression. Students start by earning their entry-level G3 credential before advancing to the G2 certificate, which unlocks full residential and commercial servicing privileges.",
-            "Before enrolling, Touch Abroad advisors walk applicants through schedule intensity, mandatory in-person lab attendance, and licensing exam criteria so working students pick the right pace from day one.",
+            "During a 1-on-1 consultation, Touch Abroad advisors walk applicants through exact course durations, practical lab requirements, and licensing exam criteria so every student knows what to expect.",
           ],
           links: [
             {
@@ -744,21 +623,21 @@ export const SITE_DATA: SiteData = {
           ],
         },
         {
-          heading: "G3 vs. G2 Hours, Class Timings, and Lab Commitments",
+          heading: "G3 vs. G2 Curriculum Scope & Training Progression",
           paragraphs: [
-            "Gas Technician G3 covers 250 total hours across 9 modules (230 hours theory and 20 hours practical across 3 lab sessions). Students in Mississauga can choose either the 3-month Weekday option (Mon–Fri 5:00 PM–10:00 PM online, Wednesday labs, Friday campus assessments) or the 4 to 4.5-month Weekend option (Saturday & Sunday 8:00 AM–3:30 PM, with alternate weekend campus labs).",
-            "Once licensed at G3, Gas Technician G2 builds over 5 months (21 weeks / 500 hours across 15 modules: 400 hours theory and 100 hours practical across 20 lab classes), running Monday–Friday evenings from 5:00 PM to 10:00 PM with Monday practical labs and Friday in-person exams.",
+            "Gas Technician G3 introduces fuel safety fundamentals across 9 core theory modules paired with hands-on practical lab training.",
+            "After earning a G3 license—or submitting a G3 course completion letter from their previous college or training institute—students can advance into Gas Technician G2 across 15 gas systems modules and practical assessments. Exact program durations and lab visit details are shared privately with applicants during advising.",
           ],
           bullets: [
-            "G3 Total Hours: 250 hours (230 theory + 20 practical)",
-            "G2 Total Hours: 500 hours (400 theory + 100 practical)",
-            "Mandatory Prerequisite for G2: Valid G3 license",
+            "G3 Scope: 9 Core Theory Modules + Practical Training",
+            "G2 Scope: 15 Advanced Modules + Practical Assessments",
+            "Prerequisite for G2: Valid G3 license or G3 course completion letter",
           ],
         },
         {
           heading: "75% TSSA Attendance & Assessment Rules You Must Meet",
           paragraphs: [
-            "Both programs apply strict TSSA standards: at least 75% attendance is mandatory, and falling below 75% makes a student ineligible for the TSSA exam. A 75% minimum passing score is also required, with a mandatory second attempt if the first exam attempt is unsuccessful.",
+            "Both programs apply strict TSSA standards: at least 75% attendance is mandatory, and falling below 75% makes a student ineligible for the TSSA exam. A minimum passing score of 75% is also required, with a second attempt needed to pass if the first exam attempt is unsuccessful.",
           ],
           links: [
             {
@@ -777,12 +656,12 @@ export const SITE_DATA: SiteData = {
         {
           label: "Gas Technician Program - G3 Overview",
           href: "/courses/gas-technician-g3",
-          description: "Compare weekday and weekend schedules, modules, and required documents.",
+          description: "Compare modules, eligibility, and required documents.",
         },
         {
           label: "Gas Technician - G2 Program Overview",
           href: "/courses/gas-technician-g2",
-          description: "Review the 500-hour advanced curriculum and G3 prerequisite rules.",
+          description: "Review the 15-module advanced curriculum and G3 prerequisite rules.",
         },
         {
           label: "Technical Standards and Safety Authority (TSSA)",
@@ -800,7 +679,7 @@ export const SITE_DATA: SiteData = {
     {
       id: "art-2",
       slug: "psw-vs-ecea-vs-pharmacy-assistant-ontario",
-      title: "Comparing Weekend Healthcare & Community Programs: ECEA, Pharmacy Assistant & PSW",
+      title: "Comparing Healthcare & Community Programs: ECEA, Pharmacy Assistant & PSW",
       category: "Healthcare & Community",
       readTime: "5 min read",
       publishedAt: "2026-11-28",
@@ -809,32 +688,32 @@ export const SITE_DATA: SiteData = {
       imageUrl: "/images/blog-healthcare-comparison.jpg",
       imagePosition: "object-[50%_45%]",
       imageAlt:
-        "Diverse adult learners collaborating with laptops and notebooks during a weekend career pathway study session",
+        "Diverse adult learners collaborating with laptops and notebooks during an adult career pathway study session",
       seoTitle:
         "ECEA vs. Pharmacy Assistant vs. PSW Programs in Ontario | Touch Abroad",
       seoDescription:
-        "Side-by-side comparison of ECEA, Pharmacy Assistant, and Personal Support Worker (PSW) programs in Ontario: duration, weekend timings, NACC vs. Kroll, and permit criteria.",
+        "Side-by-side comparison of ECEA, Pharmacy Assistant, and Personal Support Worker (PSW) programs in Ontario: NACC vs. Kroll training, placement focus, and permit criteria.",
       keywords: [
         "PSW vs ECEA Ontario",
         "Pharmacy Assistant vs PSW Mississauga",
         "NACC PSW program Ontario",
-        "Weekend healthcare programs Ontario",
-        "ECEA weekend course Mississauga",
+        "Healthcare career programs Ontario",
+        "ECEA course Mississauga",
       ],
       excerpt:
-        "Break down duration, practicum hours, NACC vs. Kroll highlights, and permit eligibility rules before choosing your program.",
+        "Compare practicum focus, NACC vs. Kroll highlights, and permit eligibility rules before choosing your program.",
       keyTakeaways: [
-        "ECEA and Pharmacy Assistant both finish in 12 weeks (8 weeks weekend online theory + 40-hour practicum).",
-        "PSW spans approximately 5.5 months (3.5 months Fri–Sun live online theory + 3 in-person visits + 2 months unpaid co-op).",
+        "ECEA and Pharmacy Assistant offer online theory with a choice of with-placement or without-placement tracks—making them accessible even outside Ontario.",
+        "PSW combines live online theory, practical training, and long-term care co-op preparation for the NACC exam.",
         "PSW enforces strict open work-permit validity rules (1.5+ years for PR purposes), whereas ECEA and Pharmacy Assistant accept broader permit statuses.",
       ],
       sections: [
         {
-          heading: "How Duration and Weekend Timings Compare",
+          heading: "How Structure and Practical Training Compare",
           paragraphs: [
-            "Working adults and parents across the Greater Toronto Area frequently compare ECEA, Pharmacy Assistant, and Personal Support Worker (PSW) because all three offer structured online weekend theory schedules.",
-            "ECEA and Pharmacy Assistant run 12 weeks total: 8 weeks of weekend online classes (10 hours per week in either Morning 9:00 AM–2:00 PM or Evening 4:00 PM–9:00 PM blocks) followed by a 4-week, 40-hour unpaid practicum.",
-            "Personal Support Worker (PSW) spans approximately 5.5 months with live Friday–Sunday online classes (no recorded sessions) for 3.5 months, just 3 total in-person campus visits (1 orientation + 2 lab sessions), and a 2-month full-time unpaid co-op placement.",
+            "Working adults and newcomers across Canada frequently compare ECEA, Pharmacy Assistant, and Personal Support Worker (PSW) because all three pair structured online theory with hands-on placement pathways.",
+            "ECEA focuses on early learning and childcare classroom readiness, while Pharmacy Assistant builds retail dispensary fundamentals alongside Kroll software. For both ECEA and Pharmacy Assistant, students can choose between a with-placement or without-placement track—making both programs accessible to learners outside Ontario who cannot complete an in-person placement.",
+            "Personal Support Worker (PSW) blends live online instruction (no recorded sessions) with practical lab preparation and a long-term care co-op—our advisors share full duration and visit details directly during your consultation.",
           ],
           links: [
             {
@@ -863,7 +742,7 @@ export const SITE_DATA: SiteData = {
         {
           heading: "Eligibility Differences That Affect Enrolment",
           paragraphs: [
-            "Unlike ECEA and Pharmacy Assistant—which accept Work Permit holders, Permanent Residents, Citizens, Refugees, Applied Status, Visitors, and Study Permit holders—PSW requires an open work permit valid for 1.5+ years (for PR purposes), PR application proof, citizenship, or refugee status, and also includes ~$400 in separate clearance expenses.",
+            "Unlike ECEA and Pharmacy Assistant—which accept Work Permit holders, Permanent Residents, Citizens, Refugees, Applied Status, Visitors, and Study Permit holders—PSW requires an open work permit valid for 1.5+ years (for PR purposes), PR application proof, citizenship, or refugee status, and involves separate clinical clearance expenses.",
           ],
         },
       ],
@@ -876,12 +755,12 @@ export const SITE_DATA: SiteData = {
         {
           label: "Personal Support Worker (PSW) Guide",
           href: "/courses/personal-support-worker-psw",
-          description: "Review Fri–Sun timings, 2-month co-op details, and NACC exam rules.",
+          description: "Review live theory, co-op details, and NACC exam rules.",
         },
         {
           label: "ECEA – Early Childhood Education Assistant",
           href: "/courses/ecea-early-childhood-education-assistant",
-          description: "Explore 12-week weekend blocks and 40-hour practicum guidelines.",
+          description: "Explore early childhood modules and practicum guidelines.",
         },
         {
           label: "National Association of Career Colleges (NACC)",
@@ -931,14 +810,14 @@ export const SITE_DATA: SiteData = {
         {
           heading: "Why Placement Clearances Have Strict 30 to 45 Day Deadlines",
           paragraphs: [
-            "For healthcare, pharmacy, and early childhood pathways, hands-on practicums and co-op placements are mandatory graduation steps. Childcare centres, retail pharmacies, and long-term care homes require verified safety and health clearances before confirming a student's start date.",
+            "For PSW co-op placements—and for ECEA and Pharmacy Assistant learners choosing the with-placement track—childcare centres, retail pharmacies, and long-term care homes require verified safety and health clearances before confirming a student's start date.",
             "Missing your clearance window can delay placement scheduling or limit nearby host site options.",
           ],
         },
         {
-          heading: "ECEA & Pharmacy Assistant Requirements (30–40 Days)",
+          heading: "ECEA & Pharmacy Assistant Requirements (When Selecting Placement)",
           paragraphs: [
-            "Both 12-week weekend programs share a straightforward 3-document placement checklist that must be submitted within 30 to 40 days of enrolment:",
+            "For ECEA and Pharmacy Assistant learners who select the with-placement option, a straightforward 3-document placement checklist must be submitted within 30 to 40 days of enrolment (students taking the without-placement track outside Ontario do not need an in-person placement):",
           ],
           bullets: [
             "Vulnerable Sector Check (VSC)",
@@ -959,7 +838,7 @@ export const SITE_DATA: SiteData = {
         {
           heading: "PSW Co-op Clearance Requirements (Within 45 Days)",
           paragraphs: [
-            "Because PSW involves a 2-month co-op in long-term care (5 days/week, morning 7:00 AM–3:00 PM or afternoon 3:00 PM–11:00 PM, up to 1–1.5 hours away by car), the clearance list is broader and costs an estimated $400 separate from course fees:",
+            "Because PSW involves a long-term care clinical co-op, the clearance list is broader and additional clearance fees vary separately from tuition:",
           ],
           bullets: [
             "Medical examination form",
@@ -987,16 +866,16 @@ export const SITE_DATA: SiteData = {
           description: "Speak with an advisor to plan your 30–45 day clearance timeline.",
         },
         {
-          label: "Compare Weekend Healthcare & Community Programs",
+          label: "Compare Healthcare & Community Programs",
           href: "/resources/psw-vs-ecea-vs-pharmacy-assistant-ontario",
-          description: "See side-by-side durations and practicum structures.",
+          description: "See side-by-side career focus and practicum structures.",
         },
       ],
     },
     {
       id: "art-4",
       slug: "hydronic-heating-heated-driveway-certificate-guide",
-      title: "Inside the 40-Hour Hydronic Heating & Heated Driveway Certificate",
+      title: "Inside the Hydronic Heating & Heated Driveway Certificate",
       category: "Skilled Trades",
       readTime: "4 min read",
       publishedAt: "2026-12-09",
@@ -1007,29 +886,29 @@ export const SITE_DATA: SiteData = {
       imageAlt:
         "Brushed brass radiant hydronic heating manifolds with temperature gauges, zone actuators, and red PEX-A floor heating pipes",
       seoTitle:
-        "40-Hour Hydronic Heating & Heated Driveway Certificate | Ontario Guide",
+        "Hydronic Heating & Heated Driveway Certificate | Ontario Guide",
       seoDescription:
-        "Learn what the 1-month (40-hour) Hydronic Heating System Certificate covers: weekend online theory, 2 in-person lab & test visits, and 75% attendance rules.",
+        "Learn what the Hydronic Heating System Certificate covers: online theory, practical hands-on training, controls, and 75% attendance rules.",
       keywords: [
         "Hydronic Heating System Certificate",
         "Heated driveway course Ontario",
         "Snow melting heating system training",
-        "Weekend trades certificate Mississauga",
+        "Trades certificate Mississauga",
         "Hydronic radiant floor heating course",
       ],
       excerpt:
-        "See how 30 hours of weekend online theory and 2 in-person lab visits cover electric heating and snow-melting driveway systems.",
+        "See how online theory and practical lab assessments cover electric heating and snow-melting driveway systems.",
       keyTakeaways: [
-        "The Hydronic Heating System Certificate runs for 1 month (4 weeks / 40 hours total).",
-        "Students complete 30 hours of Saturday & Sunday online theory (8:00 AM–1:00 PM) plus 2 mandatory 5-hour in-person lab and test visits.",
-        "A minimum 75% attendance rate across the 40 hours—including both in-person visits—is required.",
+        "The Hydronic Heating System Certificate builds practical fundamentals in heated flooring and snow-melting systems.",
+        "Curriculum combines structured online theory with hands-on practical lab and written competency testing.",
+        "A minimum 75% attendance rate across the program is required.",
       ],
       sections: [
         {
           heading: "Why Heated Driveways & Radiant Systems Are Growing Across Ontario",
           paragraphs: [
             "Harsh Canadian freeze-thaw cycles have driven strong residential and commercial interest in snow-melting driveways, radiant heated flooring, and hydronic controls.",
-            "The Hydronic Heating System Certificate (Heated Driveway Program) equips learners with the practical fundamentals of electric heating and snow-melting installation, controls, and maintenance in just 4 weeks.",
+            "The Hydronic Heating System Certificate (Heated Driveway Program) equips learners with the practical fundamentals of electric heating and snow-melting installation, controls, and maintenance.",
           ],
           links: [
             {
@@ -1039,15 +918,15 @@ export const SITE_DATA: SiteData = {
           ],
         },
         {
-          heading: "1-Month Schedule Breakdown: Online Theory + 2 Lab Visits",
+          heading: "Core Curriculum: Theory & Practical Training",
           paragraphs: [
-            "Designed for working tradespeople and learners balancing full-time schedules, all theory sessions take place online on Saturdays and Sundays from 8:00 AM to 1:00 PM (5 hours per day, 30 hours total).",
-            "To validate hands-on proficiency, students attend campus just twice: 5 hours for a mid-course practical lab and 5 hours at the end of the program for the final practical and written test.",
+            "The program delivers structured online theory covering installation, controls, and maintenance for heated floors and snow-melting driveways.",
+            "Hands-on proficiency is evaluated through practical lab and final competency assessments—book a free consultation for full duration and lab scheduling details.",
           ],
           bullets: [
-            "Online Theory: 30 Hours (Saturdays & Sundays, 8:00 AM–1:00 PM)",
-            "Mid-Course In-Person Lab: 5 Hours",
-            "Final In-Person Practical & Written Test: 5 Hours",
+            "Structured Online Theory Modules",
+            "Mid-Course Practical Lab Component",
+            "Final Practical & Written Competency Test",
           ],
         },
         {
@@ -1066,7 +945,7 @@ export const SITE_DATA: SiteData = {
         {
           label: "Hydronic Heating System Certificate Overview",
           href: "/courses/hydronic-heating-system-certificate",
-          description: "Check full curriculum hours, documents required, and weekend timings.",
+          description: "Check full curriculum scope, documents required, and admission steps.",
         },
         {
           label: "Gas Technician G3 to G2 Pathway Guide",
@@ -1076,7 +955,7 @@ export const SITE_DATA: SiteData = {
         {
           label: "Book a Free Admissions Consultation",
           href: "/contact#consultation",
-          description: "Verify your documents and upcoming weekend schedule options.",
+          description: "Verify your documents and review upcoming start dates with an advisor.",
         },
       ],
     },
@@ -1128,10 +1007,10 @@ export const SITE_DATA: SiteData = {
         {
           heading: "Programs Accepting Broad Canadian Statuses",
           paragraphs: [
-            "ECEA, Pharmacy Assistant, Gas Technician G3, Gas Technician G2 (with a valid G3 license), and the Hydronic Heating System Certificate accept:",
+            "ECEA, Pharmacy Assistant, Gas Technician G3, Gas Technician G2 (with a valid G3 license or G3 course completion letter), and the Hydronic Heating System Certificate accept:",
           ],
           bullets: [
-            "Work Permit holders & Work Permit / Applied Status",
+            "Work Permit holders & Work Permit / Applied Status (Authorization Letter)",
             "Permanent Residents, Canadian Citizens & Refugees",
             "Visitors & Study Permit holders",
           ],
@@ -1177,7 +1056,7 @@ export const SITE_DATA: SiteData = {
     {
       id: "art-6",
       slug: "telus-health-kroll-software-pharmacy-assistant-guide",
-      title: "Kroll Software & 40-Hour Practicum: What Pharmacy Assistant Students Should Know",
+      title: "Kroll Software & Practicum Training: What Pharmacy Assistant Students Should Know",
       category: "Healthcare & Community",
       readTime: "4 min read",
       publishedAt: "2026-12-16",
@@ -1188,22 +1067,22 @@ export const SITE_DATA: SiteData = {
       imageAlt:
         "Pharmacy assistant hands typing on a keyboard in front of dual dispensary monitors and amber prescription vials",
       seoTitle:
-        "Pharmacy Assistant Kroll Software & 40-Hour Practicum | Mississauga",
+        "Pharmacy Assistant Kroll Software & Practicum Guide | Mississauga",
       seoDescription:
-        "Learn how 8 weeks of weekend theory, Kroll Pharmacy Management Software training via TELUS Health, and a 40-hour practicum prepare Pharmacy Assistant students in Mississauga.",
+        "Learn how online theory, Kroll Pharmacy Management Software training via TELUS Health, and a supervised practicum prepare Pharmacy Assistant students in Mississauga.",
       keywords: [
         "Kroll Pharmacy Management Software training",
         "TELUS Health Kroll course Mississauga",
-        "Pharmacy Assistant weekend program",
-        "Pharmacy Assistant 40 hour practicum",
+        "Pharmacy Assistant program Mississauga",
+        "Pharmacy Assistant practicum training",
         "Touch Abroad Pharmacy Assistant",
       ],
       excerpt:
-        "Learn how 8 weeks of weekend theory, TELUS Health Kroll training, and a 40-hour practicum come together in 12 weeks.",
+        "Learn how structured theory, TELUS Health Kroll training, and supervised practicum placement prepare Pharmacy Assistant learners.",
       keyTakeaways: [
-        "The 12-week weekend program splits into 8 weeks of online theory and 4 weeks (40 hours) of unpaid practicum placement.",
+        "The Pharmacy Assistant program pairs structured online theory and Kroll software training with flexible tracks—available with or without a practicum placement (accessible outside Ontario).",
         "Students gain training resources for Kroll Pharmacy Management Software provided directly through TELUS Health for institutions.",
-        "VSC, CPR Level C, and Mask Fit documents must be submitted within 30–40 days of enrolment.",
+        "If choosing the with-placement track, VSC, CPR Level C, and Mask Fit documents are required within 30–40 days of enrolment.",
       ],
       sections: [
         {
@@ -1219,21 +1098,21 @@ export const SITE_DATA: SiteData = {
           ],
         },
         {
-          heading: "Weekend Module Format & Flexible Morning/Evening Blocks",
+          heading: "Structured Theory Modules & Assessments",
           paragraphs: [
-            "Theory covers 4 structured modules over 8 weeks (2 weeks per module) with weekly online assessments and 10 hours per weekend divided into two 5-hour class blocks.",
-            "Working learners can select either the Weekend Morning Block (9:00 AM–2:00 PM) or Weekend Evening Block (4:00 PM–9:00 PM), combining synchronous instruction and self-study.",
+            "Theory covers 4 structured modules with weekly online assessments.",
+            "The program combines synchronous instruction and structured self-study to build practical dispensary readiness—ask an advisor for complete duration details.",
           ],
           bullets: [
-            "4 Online Modules (2 weeks per module, weekly tests)",
-            "Morning Block: 9:00 AM–2:00 PM (Weekends)",
-            "Evening Block: 4:00 PM–9:00 PM (Weekends)",
+            "4 Online Modules with Weekly Assessments",
+            "Kroll Software Training via TELUS Health",
+            "Choose With-Placement or Without-Placement Track",
           ],
         },
         {
-          heading: "Preparing Early for Your 40-Hour Unpaid Practicum",
+          heading: "Flexible Tracks: With or Without Pharmacy Practicum",
           paragraphs: [
-            "Weeks 9 through 12 focus on a 40-hour unpaid practicum placement. Submitting your Vulnerable Sector Check, CPR Level C Certificate, and Mask Fit Certificate within 30–40 days ensures a smooth transition into placement.",
+            "Students in Ontario who want supervised dispensary experience can choose the with-placement track and submit their Vulnerable Sector Check, CPR Level C Certificate, and Mask Fit Certificate within 30–40 days. Learners outside Ontario who cannot attend an in-person placement can select the without-placement track.",
           ],
         },
       ],
@@ -1246,7 +1125,7 @@ export const SITE_DATA: SiteData = {
         {
           label: "Pharmacy Assistant Program Full Overview",
           href: "/courses/pharmacy-assistant-program",
-          description: "Review all modules, eligibility documents, and brochure PDF.",
+          description: "Review all modules, eligibility criteria, and required documents.",
         },
         {
           label: "TELUS Health Official Website",

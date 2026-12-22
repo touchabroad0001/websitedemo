@@ -14,7 +14,7 @@ export function ContactConsultationForm({ courses }: { courses: Course[] }) {
       courses={courses}
       defaultProgram={program}
       heading="Request Your Free Consultation"
-      subheading="Book a free session with an admissions advisor to review eligibility and schedules."
+      subheading="Book a free session with an admissions advisor to review eligibility and program options."
     />
   );
 }

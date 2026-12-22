@@ -123,7 +123,7 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-midnight/80 sm:text-base">
                   Touch Abroad acts strictly as your independent admissions consultant.
-                  Before you apply anywhere, we walk you through every schedule block,
+                  Before you apply anywhere, we walk you through every program structure,
                   unpaid placement commitment, mandatory attendance rule, and permit
                   restriction.
                 </p>
@@ -133,17 +133,17 @@ export default function HomePage() {
                     {
                       icon: ShieldCheck,
                       title: "Pre-Application Permit & Prerequisite Screening",
-                      desc: "Avoid wasted applications—we check rules like PSW's 1.5-year open work permit requirement and G2's valid G3 prerequisite upfront.",
+                      desc: "Avoid wasted applications—we check rules like PSW's 1.5-year open work permit requirement and G2's G3 license or completion letter prerequisite upfront.",
                     },
                     {
                       icon: CalendarClock,
-                      title: "Schedule Alignment Around Work & Family",
-                      desc: "Our consultants compare weekend morning/evening blocks and weekday 5–10 PM theory schedules with your availability.",
+                      title: "Guided Planning Around Work & Family",
+                      desc: "Our consultants match career goals, academic readiness, and practicum commitments with your availability.",
                     },
                     {
                       icon: FileText,
                       title: "Clearance & Exam Readiness Planning",
-                      desc: "Map out 30–45 day VSC, CPR Level C, Mask Fit deadlines, $400 PSW extra costs, and 75% attendance thresholds early.",
+                      desc: "Map out 30–45 day VSC, CPR Level C, Mask Fit deadlines, PSW clinical clearances, and 75% attendance thresholds early.",
                     },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3.5">
@@ -186,19 +186,19 @@ export default function HomePage() {
                         step: "Step 1",
                         title: "Status & Academic Document Review",
                         detail:
-                          "Bring your current permit/status details, 10th/12th grade records, Canadian transcripts, or G3 license.",
+                          "Bring your current permit/status details, 10th/12th grade records, Canadian transcripts, or G3 license / completion letter.",
                       },
                       {
                         step: "Step 2",
                         title: "Side-by-Side Pathway Comparison",
                         detail:
-                          "Evaluate duration (1 to 5.5 months), in-person lab visits, co-op commutes, and exam formats.",
+                          "Compare career pathways, regulatory standards, practicum structures, and exam formats.",
                       },
                       {
                         step: "Step 3",
                         title: "Actionable Enrolment & Clearance Checklist",
                         detail:
-                          "Leave with a clear timeline for registration, VSC/CPR clearances, and batch selection—no obligation.",
+                          "Leave with a clear timeline for registration, VSC/CPR clearances, and enrolment next steps—no obligation.",
                       },
                     ].map((card) => (
                       <div
@@ -270,7 +270,7 @@ export default function HomePage() {
                 Frequently Asked Questions
               </h2>
               <p className="mt-2 text-sm text-slate-muted sm:text-base">
-                Clear answers covering eligibility rules, weekend schedules, placement
+                Clear answers covering eligibility rules, program formats, placement
                 deadlines, and how our advisory process works.
               </p>
             </div>
@@ -289,7 +289,7 @@ export default function HomePage() {
                   Touch Abroad • Flight to Your Dreams
                 </span>
                 <h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">
-                  Speak With an Admissions Advisor Today.
+                  Speak With Our Admissions Advisor Today.
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
                   Take the guesswork out of program selection, permit eligibility, and

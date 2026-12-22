@@ -327,7 +327,7 @@ export default async function ResourceArticlePage({
                     <p className="mt-1 text-sm font-bold text-navy group-hover:underline">
                       {course.shortTitle}
                     </p>
-                    <p className="mt-1 text-xs text-slate-muted">{course.duration}</p>
+                    <p className="mt-1 text-xs text-slate-muted">{course.location}</p>
                   </div>
                 </Link>
               ))}

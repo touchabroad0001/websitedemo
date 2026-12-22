@@ -41,7 +41,6 @@ export interface Course {
   careerOpportunities: string[];
   imageUrl: string;
   imagePosition?: string;
-  brochureUrl: string;
   featured: boolean;
   seoTitle?: string;
   seoDescription?: string;

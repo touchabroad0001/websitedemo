@@ -29,7 +29,7 @@ export default function CoursesPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-midnight/80 sm:text-base">
             Explore the Ontario Healthcare, Early Childhood Education, and Skilled Trades
-            programs our advisors guide students into—with transparent schedules,
+            programs our advisors guide students into—with clear program overviews,
             placement timelines, and permit eligibility rules.
           </p>
         </div>

@@ -35,7 +35,6 @@ export function LeadForm({
   const [educationLevel, setEducationLevel] = useState("");
   const [statusInCountry, setStatusInCountry] = useState("");
   const [interestedProgram, setInterestedProgram] = useState(defaultProgram);
-  const [preferredIntake, setPreferredIntake] = useState("");
   const [preferredSlot, setPreferredSlot] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
@@ -72,7 +71,6 @@ export function LeadForm({
         interestedProgram ? `Program: ${interestedProgram}` : "",
         educationLevel ? `Education: ${educationLevel}` : "",
         statusInCountry ? `Status: ${statusInCountry}` : "",
-        preferredIntake ? `Schedule: ${preferredIntake}` : "",
         preferredSlot ? `Preferred Time: ${preferredSlot}` : "",
         message ? `Message: ${message.trim()}` : "",
       ]
@@ -102,7 +100,6 @@ export function LeadForm({
           educationLevel,
           statusInCountry,
           interestedProgram,
-          preferredIntake,
           preferredSlot,
           message,
           companyWebsite: honeypot,
@@ -321,7 +318,6 @@ export function LeadForm({
             <option value="12th Grade Completed">12th Grade Completed</option>
             <option value="College Diploma / Certificate">College Diploma / Certificate</option>
             <option value="Bachelor Degree or Higher">Bachelor&apos;s / Master&apos;s Degree</option>
-            <option value="Canadian Study Completed">Canadian Study Completed</option>
           </select>
         </div>
 
@@ -365,29 +361,9 @@ export function LeadForm({
             <option value="">Not sure yet — Recommend for me</option>
             {courses.map((course) => (
               <option key={course.id} value={course.title}>
-                {course.title} ({course.duration})
+                {course.title}
               </option>
             ))}
-          </select>
-        </div>
-
-        <div>
-          <label
-            htmlFor={`intake-${type}`}
-            className="mb-1 block text-xs font-semibold text-midnight"
-          >
-            Preferred Class Schedule
-          </label>
-          <select
-            id={`intake-${type}`}
-            value={preferredIntake}
-            onChange={(e) => setPreferredIntake(e.target.value)}
-            className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight focus:border-navy focus:outline-none"
-          >
-            <option value="">Any schedule — Advise me</option>
-            <option value="Weekend Morning Batch">Weekend Morning Batch</option>
-            <option value="Weekend Evening Batch">Weekend Evening Batch</option>
-            <option value="Weekday Evening Batch">Weekday Evening Batch</option>
           </select>
         </div>
       </div>
@@ -426,7 +402,7 @@ export function LeadForm({
           rows={compact ? 2 : 3}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us about your background, timeline, or questions (e.g., G3 license status, batch preference)..."
+          placeholder="Tell us about your background, timeline, or questions (e.g., G3 license or completion letter status, permit validity)..."
           className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight placeholder:text-slate-muted/70 focus:border-navy focus:outline-none"
         />
       </div>

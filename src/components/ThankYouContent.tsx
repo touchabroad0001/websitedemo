@@ -31,7 +31,7 @@ export function ThankYouContent() {
       <p className="mt-3 text-sm leading-relaxed text-midnight/80 sm:text-base">
         We have recorded your submission{program ? ` for ${program}` : ""}. An
         educational advisor will review your eligibility profile and follow up with
-        batch and document guidance.
+        personalized program and document guidance.
       </p>
 
       {ref && (

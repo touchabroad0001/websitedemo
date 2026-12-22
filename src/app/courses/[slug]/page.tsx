@@ -3,21 +3,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
-  Clock,
   MapPin,
   Award,
   CheckCircle2,
   AlertTriangle,
-  Calendar,
   Briefcase,
-  FileCheck2,
   ArrowRight,
   GraduationCap,
 } from "lucide-react";
 import { SITE_DATA } from "@/data/siteData";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { LeadForm } from "@/components/LeadForm";
-import { BrochureDownloadButton } from "@/components/BrochureDownloadModal";
 import { assetPath } from "@/lib/paths";
 
 export function generateStaticParams() {
@@ -127,24 +123,6 @@ export default async function CourseDetailPage({
                     <p className="text-sm font-semibold text-navy">{course.location}</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 rounded-2xl bg-ice p-3.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase text-slate-muted">
-                      Duration
-                    </p>
-                    <p className="text-sm font-semibold text-navy">{course.duration}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2.5 rounded-2xl bg-ice p-3.5">
-                  <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase text-slate-muted">
-                      Format
-                    </p>
-                    <p className="text-sm font-semibold text-navy">{course.deliveryMode}</p>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -167,7 +145,9 @@ export default async function CourseDetailPage({
             {/* Highlights */}
             <section className="rounded-3xl border border-silver bg-white p-6 sm:p-8">
               <h2 className="text-2xl font-extrabold text-navy">Program Highlights</h2>
-              <p className="mt-1 text-sm font-medium text-red">{course.hoursBreakdown}</p>
+              <p className="mt-1 text-sm font-medium text-red">
+                Book a free 1-on-1 consultation for complete duration and training structure details.
+              </p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {course.highlights.map((hl) => (
                   <li
@@ -182,29 +162,6 @@ export default async function CourseDetailPage({
                   </li>
                 ))}
               </ul>
-            </section>
-
-            {/* Schedule & Format */}
-            <section className="rounded-3xl border border-silver bg-white p-6 sm:p-8">
-              <h2 className="text-2xl font-extrabold text-navy">
-                Class Format &amp; Timings
-              </h2>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                {course.scheduleOptions.map((opt) => (
-                  <div
-                    key={opt.label}
-                    className="rounded-2xl border border-silver bg-ice/70 p-4"
-                  >
-                    <p className="text-sm font-bold text-navy">{opt.label}</p>
-                    <p className="mt-1 text-xs font-semibold text-red">{opt.timing}</p>
-                    <ul className="mt-3 space-y-1.5 text-xs text-midnight/80">
-                      {opt.details.map((d) => (
-                        <li key={d}>• {d}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
             </section>
 
             {/* Curriculum */}
@@ -223,18 +180,16 @@ export default async function CourseDetailPage({
               </div>
             </section>
 
-            {/* Eligibility & Admission Requirements */}
+            {/* Eligibility */}
             <section className="rounded-3xl border border-silver bg-white p-6 sm:p-8">
-              <h2 className="text-2xl font-extrabold text-navy">
-                Eligibility &amp; Required Documents
-              </h2>
-              <div className="mt-5 grid gap-6 sm:grid-cols-2">
+              <h2 className="text-2xl font-extrabold text-navy">Eligibility</h2>
+              <div className="mt-5">
                 <div>
                   <h3 className="flex items-center gap-2 text-sm font-bold text-navy">
                     <GraduationCap className="h-4 w-4 text-red" aria-hidden="true" />
                     Eligible Applicants
                   </h3>
-                  <ul className="mt-3 space-y-2 text-sm text-midnight/85">
+                  <ul className="mt-3 grid gap-2.5 text-sm text-midnight/85 sm:grid-cols-2">
                     {course.eligibility.map((el) => (
                       <li key={el} className="flex items-start gap-2">
                         <CheckCircle2
@@ -242,21 +197,6 @@ export default async function CourseDetailPage({
                           aria-hidden="true"
                         />
                         <span>{el}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="flex items-center gap-2 text-sm font-bold text-navy">
-                    <FileCheck2 className="h-4 w-4 text-red" aria-hidden="true" />
-                    General Documents Required
-                  </h3>
-                  <ul className="mt-3 space-y-2 text-sm text-midnight/85">
-                    {course.documentsRequired.map((doc) => (
-                      <li key={doc} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy" />
-                        <span>{doc}</span>
                       </li>
                     ))}
                   </ul>
@@ -274,24 +214,6 @@ export default async function CourseDetailPage({
                       <li key={item}>• {item}</li>
                     ))}
                   </ul>
-                </div>
-              )}
-
-              {course.placementDocuments && course.placementDocuments.length > 0 && (
-                <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-                  <h3 className="text-sm font-bold text-amber-950">
-                    Mandatory Placement Clearance Documents
-                  </h3>
-                  <ul className="mt-2 space-y-1 text-sm text-amber-950/90">
-                    {course.placementDocuments.map((doc) => (
-                      <li key={doc}>• {doc}</li>
-                    ))}
-                  </ul>
-                  {course.placementDeadline && (
-                    <p className="mt-3 text-xs font-bold text-amber-950">
-                      {course.placementDeadline}
-                    </p>
-                  )}
                 </div>
               )}
             </section>
@@ -357,7 +279,7 @@ export default async function CourseDetailPage({
                 {[
                   "1. Submit consultation & eligibility enquiry",
                   "2. Verify permit status & transcripts with advisor",
-                  "3. Select batch timing & complete registration",
+                  "3. Finalize available intake & registration with advisor",
                   "4. Submit placement clearances within 30–45 days",
                 ].map((step) => (
                   <li
@@ -385,11 +307,9 @@ export default async function CourseDetailPage({
                   {course.shortTitle}
                 </h2>
                 <p className="mt-1 text-xs text-slate-muted">
-                  Advised Pathway • {course.location} • {course.duration}
+                  Advised Pathway • {course.location}
                 </p>
               </div>
-
-              <BrochureDownloadButton course={course} />
 
               <LeadForm
                 type="enquiry"
@@ -417,7 +337,7 @@ export default async function CourseDetailPage({
                 </span>
                 <h3 className="mt-1.5 text-base font-bold text-navy">{item.title}</h3>
                 <p className="mt-1 text-xs text-slate-muted">
-                  {item.location} • {item.duration}
+                  {item.location}
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-navy">
                   View Program <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -116,7 +116,7 @@ export function Navbar({
                               {c.shortTitle}
                             </p>
                             <p className="text-[11px] text-slate-muted">
-                              {c.location} • {c.duration}
+                              {c.location}
                             </p>
                           </div>
                         </Link>

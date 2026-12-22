@@ -36,8 +36,8 @@ export default function AboutPage() {
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-muted">
                 Instead of overwhelming applicants with vague promises, we structure
-                every consultation around real program documents: exact theory and
-                practicum durations, weekend and weekday schedules, mandatory placement
+                every consultation around real program documents: exact admission
+                requirements, delivery formats, mandatory placement
                 clearance deadlines, and regulatory exam rules.
               </p>
 
@@ -85,7 +85,7 @@ export default function AboutPage() {
             {
               icon: CheckCircle2,
               title: "Structured Document Readiness",
-              desc: "From 10th/12th grade transcripts and G3 licenses to 30–45 day VSC/CPR clearances, we help keep every step organized.",
+              desc: "From 10th/12th grade transcripts and G3 credentials to 30–45 day VSC/CPR clearances, we help keep every step organized.",
             },
           ].map((pillar) => (
             <div key={pillar.title} className="rounded-3xl border border-silver bg-white p-6">

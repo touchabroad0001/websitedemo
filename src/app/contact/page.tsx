@@ -30,8 +30,8 @@ export default function ContactPage() {
             Let&apos;s Map Your Next Step
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-midnight/80 sm:text-base">
-            Book a free, no-obligation consultation to review program schedules, permit
-            eligibility, required documents, and upcoming Ontario batches.
+            Book a free, no-obligation consultation to review program details, permit
+            eligibility, required documents, and Ontario admission pathways.
           </p>
         </div>
 
@@ -131,8 +131,7 @@ export default function ContactPage() {
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-muted">
                 <li>• Passport &amp; current Canadian permit / status details</li>
                 <li>• 10th &amp; 12th grade documentation &amp; Canadian transcripts</li>
-                <li>• Valid G3 license (if enquiring about Gas Technician G2)</li>
-                <li>• Preferred schedule (Weekend vs. Weekday evening)</li>
+                <li>• Target career pathway &amp; preferred start timeline</li>
               </ul>
             </div>
           </aside>

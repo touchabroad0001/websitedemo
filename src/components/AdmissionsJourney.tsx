@@ -30,11 +30,11 @@ const JOURNEY_STAGES: JourneyStage[] = [
     tag: "Initial Consult",
     title: "Free 1-on-1 Consultation",
     detail:
-      "Meet with a Touch Abroad admissions advisor to discuss your career goals, current Canadian status, weekly work hours, and target start timeline.",
+      "Meet with a Touch Abroad admissions advisor to discuss your career goals, current Canadian status, and preferred start timeline.",
     checklist: [
       "Zero-pressure advisory session tailored to Ontario career pathways",
       "Clarify Healthcare, Early Childhood, Pharmacy, or Skilled Trades goals",
-      "Map your availability against weekend or weekday evening formats",
+      "Review availability, program fit, and consultation next steps privately",
     ],
     ctaLabel: "Book Your Free Session",
     ctaHref: "/contact#consultation",
@@ -44,11 +44,11 @@ const JOURNEY_STAGES: JourneyStage[] = [
     tag: "Upfront Screening",
     title: "Eligibility & Status Audit",
     detail:
-      "We verify transcripts, language test dates, prior G3 licenses, and permit validity rules upfront so you never apply to an ineligible program.",
+      "We verify transcripts, language test dates, G3 credentials or completion letters, and permit validity rules upfront so you never apply to an ineligible program.",
     checklist: [
       "Review 10th/12th grade records, Canadian transcripts, and passport/ID",
       "Check PSW permit rules (1.5+ yrs validity for PR; no visitors or closed/bridging permits)",
-      "Verify Gas Technician G2 prerequisite (valid G3 license) & language test dates",
+      "Verify Gas Technician G2 prerequisite (G3 license or completion letter) & language test dates",
     ],
     ctaLabel: "Check Program Requirements",
     ctaHref: "/courses",
@@ -56,13 +56,13 @@ const JOURNEY_STAGES: JourneyStage[] = [
   {
     num: "03",
     tag: "Side-by-Side Fit",
-    title: "Program & Schedule Shortlist",
+    title: "Tailored Program Shortlist",
     detail:
-      "Compare program durations (1 to 5.5 months), morning vs. evening blocks, theory/lab splits, and unpaid practicum or co-op commitments clearly.",
+      "Review program pathways, theory and practical components, and placement commitments privately with your advisor.",
     checklist: [
-      "Compare 12-week weekend blocks (9 AM–2 PM or 4 PM–9 PM) for ECEA & Pharmacy",
-      "Evaluate Fri–Sun PSW theory + 3 campus visits + 2-month full-time co-op",
-      "Weigh weekday vs. weekend G3 & Hydronic lab visit requirements",
+      "Explore ECEA & Pharmacy Assistant theory and practicum pathways",
+      "Review PSW co-op requirements and NACC exam preparation",
+      "Compare Gas G3/G2 and Hydronic Heating trade certification pathways",
     ],
     ctaLabel: "Compare All 6 Programs",
     ctaHref: "#programs",
@@ -86,7 +86,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     tag: "Ready to Launch",
     title: "Enrolment & Exam Readiness",
     detail:
-      "Transition smoothly into orientation, mandatory attendance benchmarks, practical lab schedules, and TSSA or NACC licensing exam preparation.",
+      "Transition smoothly into orientation, mandatory attendance benchmarks, practical lab sessions, and TSSA or NACC licensing exam preparation.",
     checklist: [
       "Stay eligible with 75% mandatory attendance & passing score for TSSA G3/G2",
       "Prepare for the 200-question NACC PSW exam (65% pass mark, 3 attempts)",
