@@ -52,6 +52,11 @@ function fieldControlClass(hasError?: string): string {
   }`;
 }
 
+function sanitizePublicError(message: string): string {
+  const escaped = ADVISOR_EMAIL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return message.replace(new RegExp(escaped, "gi"), "our admissions team");
+}
+
 export function LeadForm({
   type = "consultation",
   courses,
@@ -170,7 +175,7 @@ export function LeadForm({
 
     async function dispatchClientEmail(
       referenceId?: string,
-      timeoutMs = 25000
+      timeoutMs = 10000
     ): Promise<{
       sent: boolean;
       activationOrError?: string;
@@ -178,47 +183,53 @@ export function LeadForm({
       const targetEndpoint = formEndpoint || DEFAULT_STATIC_EMAIL_ENDPOINT;
       const isFormSubmit = targetEndpoint.includes("formsubmit.co");
 
-      const payload = isFormSubmit
-        ? {
-            _subject: `New Touch Abroad ${type} — ${fullName.trim()}`,
-            _replyto: email.trim(),
-            _template: "table",
-            _captcha: "false",
-            ...(referenceId ? { Reference: referenceId } : {}),
-            "Inquiry Type": type,
-            "Full Name": fullName.trim(),
-            Email: email.trim(),
-            "Phone / WhatsApp": phone.trim(),
-            "Interested Program": interestedProgram || "Not specified",
-            "Education Level": educationLevel || "Not specified",
-            "Canadian Status": statusInCountry || "Not specified",
-            "Current Location": currentLocation || "Not specified",
-            ...(isWithinCanada
-              ? {
-                  Province: province || "Not specified",
-                  City: city.trim() || "Not specified",
-                }
-              : {}),
-            "Preferred Consultation Time": preferredSlot || "Not specified",
-            Message: message.trim() || "No additional message",
-            ...(utms.landingPage ? { "Landing Page": utms.landingPage } : {}),
-          }
-        : {
-            type,
-            fullName: fullName.trim(),
-            email: email.trim(),
-            phone: phone.trim(),
-            educationLevel,
-            statusInCountry,
-            currentLocation,
-            province: isWithinCanada ? province : "",
-            city: isWithinCanada ? city.trim() : "",
-            interestedProgram,
-            preferredSlot,
-            message: message.trim(),
-            companyWebsite: honeypot,
-            ...utms,
-          };
+      let requestBody: BodyInit;
+      const headers: Record<string, string> = {
+        Accept: "application/json",
+      };
+
+      if (isFormSubmit) {
+        const fd = new FormData();
+        fd.append("_subject", `New Touch Abroad ${type} — ${fullName.trim()}`);
+        fd.append("_replyto", email.trim());
+        fd.append("_template", "table");
+        fd.append("_captcha", "false");
+        if (referenceId) fd.append("reference", referenceId);
+        fd.append("inquiry_type", type);
+        fd.append("name", fullName.trim());
+        fd.append("email", email.trim());
+        fd.append("phone", phone.trim());
+        fd.append("interested_program", interestedProgram || "Not specified");
+        fd.append("education_level", educationLevel || "Not specified");
+        fd.append("canadian_status", statusInCountry || "Not specified");
+        fd.append("current_location", currentLocation || "Not specified");
+        if (isWithinCanada) {
+          fd.append("province", province || "Not specified");
+          fd.append("city", city.trim() || "Not specified");
+        }
+        fd.append("preferred_consultation_time", preferredSlot || "Not specified");
+        fd.append("message", message.trim() || "No additional message");
+        if (utms.landingPage) fd.append("landing_page", utms.landingPage);
+        requestBody = fd;
+      } else {
+        headers["Content-Type"] = "application/json";
+        requestBody = JSON.stringify({
+          type,
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          educationLevel,
+          statusInCountry,
+          currentLocation,
+          province: isWithinCanada ? province : "",
+          city: isWithinCanada ? city.trim() : "",
+          interestedProgram,
+          preferredSlot,
+          message: message.trim(),
+          companyWebsite: honeypot,
+          ...utms,
+        });
+      }
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -227,11 +238,8 @@ export function LeadForm({
         const res = await fetch(targetEndpoint, {
           method: "POST",
           signal: controller.signal,
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
+          headers,
+          body: requestBody,
         });
         const result = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
@@ -248,18 +256,20 @@ export function LeadForm({
         if (sentOk) {
           return { sent: true };
         }
+        const safeMessage = result.message ? sanitizePublicError(result.message) : "";
         return {
           sent: false,
           activationOrError:
-            result.message || `Email endpoint returned status ${res.status}.`,
+            safeMessage ||
+            "We could not complete your enquiry submission right now. Please try again in a moment, or reach us via WhatsApp or phone.",
         };
       } catch (err) {
         const isAbort = err instanceof Error && err.name === "AbortError";
         return {
           sent: false,
           activationOrError: isAbort
-            ? `Email service for ${ADVISOR_EMAIL} took too long to respond. Please try again in a moment, or reach us via WhatsApp or phone.`
-            : `Could not reach automated email delivery for ${ADVISOR_EMAIL}. Please try again or contact us via WhatsApp or phone.`,
+            ? "The submission service took too long to respond. Please try again in a moment, or reach us directly via WhatsApp or phone."
+            : "Could not reach automated enquiry delivery right now. Please try again or reach us via WhatsApp or phone.",
         };
       } finally {
         clearTimeout(timer);
@@ -296,14 +306,14 @@ export function LeadForm({
     setSubmitting(true);
     try {
       if (staticMode || formEndpoint) {
-        const directResult = await dispatchClientEmail(undefined, 25000);
+        const directResult = await dispatchClientEmail(undefined, 10000);
         if (directResult.sent) {
           completeConfirmedSubmission();
           return;
         }
         setError(
           directResult.activationOrError ||
-            `Could not deliver your enquiry automatically to ${ADVISOR_EMAIL}. Please try again shortly.`
+            "Could not deliver your enquiry right now. Please try again shortly, or reach us via WhatsApp or phone."
         );
         return;
       }
@@ -358,8 +368,8 @@ export function LeadForm({
         return;
       }
 
-      // If server saved the record locally without Resend credentials, attempt client-side FormSubmit delivery too
-      await dispatchClientEmail(data.id, 15000);
+      // Server saved the record cleanly; trigger background FormSubmit relay without blocking UI
+      void dispatchClientEmail(data.id, 10000);
       completeConfirmedSubmission();
     } catch {
       setError("Network error while submitting. Please try again.");
