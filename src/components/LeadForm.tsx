@@ -20,6 +20,7 @@ interface LeadFormProps {
 
 const ADVISOR_EMAIL = "Touchofferletter16@gmail.com";
 const DEFAULT_STATIC_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${ADVISOR_EMAIL}`;
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 const CANADIAN_PROVINCES = [
   "Alberta",
@@ -171,6 +172,7 @@ export function LeadForm({
 
     const staticMode = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
     const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
+    const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
     const utms = captureUtmParams();
 
     async function dispatchClientEmail(
@@ -180,8 +182,10 @@ export function LeadForm({
       sent: boolean;
       activationOrError?: string;
     }> {
-      const targetEndpoint = formEndpoint || DEFAULT_STATIC_EMAIL_ENDPOINT;
+      const targetEndpoint =
+        formEndpoint || (web3FormsKey ? WEB3FORMS_ENDPOINT : DEFAULT_STATIC_EMAIL_ENDPOINT);
       const isFormSubmit = targetEndpoint.includes("formsubmit.co");
+      const isWeb3Forms = targetEndpoint.includes("web3forms.com");
 
       let requestBody: BodyInit;
       const headers: Record<string, string> = {
@@ -211,6 +215,30 @@ export function LeadForm({
         fd.append("message", message.trim() || "No additional message");
         if (utms.landingPage) fd.append("landing_page", utms.landingPage);
         requestBody = fd;
+      } else if (isWeb3Forms) {
+        headers["Content-Type"] = "application/json";
+        requestBody = JSON.stringify({
+          access_key: web3FormsKey,
+          subject: `New Touch Abroad ${type} — ${fullName.trim()}`,
+          from_name: "Touch Abroad Website",
+          replyto: email.trim(),
+          name: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          interested_program: interestedProgram || "Not specified",
+          education_level: educationLevel || "Not specified",
+          canadian_status: statusInCountry || "Not specified",
+          current_location: currentLocation || "Not specified",
+          ...(isWithinCanada
+            ? {
+                province: province || "Not specified",
+                city: city.trim() || "Not specified",
+              }
+            : {}),
+          preferred_consultation_time: preferredSlot || "Not specified",
+          message: message.trim() || "No additional message",
+          ...(utms.landingPage ? { landing_page: utms.landingPage } : {}),
+        });
       } else {
         headers["Content-Type"] = "application/json";
         requestBody = JSON.stringify({
@@ -305,7 +333,7 @@ export function LeadForm({
 
     setSubmitting(true);
     try {
-      if (staticMode || formEndpoint) {
+      if (staticMode || formEndpoint || web3FormsKey) {
         const directResult = await dispatchClientEmail(undefined, 10000);
         if (directResult.sent) {
           completeConfirmedSubmission();
