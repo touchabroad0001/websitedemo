@@ -168,7 +168,10 @@ export function LeadForm({
     const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
     const utms = captureUtmParams();
 
-    async function dispatchClientEmail(referenceId?: string): Promise<{
+    async function dispatchClientEmail(
+      referenceId?: string,
+      timeoutMs = 25000
+    ): Promise<{
       sent: boolean;
       activationOrError?: string;
     }> {
@@ -218,7 +221,7 @@ export function LeadForm({
           };
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 7000);
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
 
       try {
         const res = await fetch(targetEndpoint, {
@@ -255,8 +258,8 @@ export function LeadForm({
         return {
           sent: false,
           activationOrError: isAbort
-            ? `Email request to ${ADVISOR_EMAIL} timed out.`
-            : `Could not reach automated email delivery for ${ADVISOR_EMAIL}.`,
+            ? `Email service for ${ADVISOR_EMAIL} took too long to respond. Please try again in a moment, or reach us via WhatsApp or phone.`
+            : `Could not reach automated email delivery for ${ADVISOR_EMAIL}. Please try again or contact us via WhatsApp or phone.`,
         };
       } finally {
         clearTimeout(timer);
@@ -293,7 +296,7 @@ export function LeadForm({
     setSubmitting(true);
     try {
       if (staticMode || formEndpoint) {
-        const directResult = await dispatchClientEmail();
+        const directResult = await dispatchClientEmail(undefined, 25000);
         if (directResult.sent) {
           completeConfirmedSubmission();
           return;
@@ -356,7 +359,7 @@ export function LeadForm({
       }
 
       // If server saved the record locally without Resend credentials, attempt client-side FormSubmit delivery too
-      await dispatchClientEmail(data.id);
+      await dispatchClientEmail(data.id, 15000);
       completeConfirmedSubmission();
     } catch {
       setError("Network error while submitting. Please try again.");
