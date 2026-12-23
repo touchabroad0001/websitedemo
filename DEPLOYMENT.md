@@ -25,11 +25,44 @@ npm install
 npm run dev
 ```
 
-## 4. Production Build & Vercel Deployment
+## 4. Production Build & Hosting Options
+
+### Option A — Full Next.js Hosting on Vercel (Recommended)
 1. Push repository to GitHub / GitLab / Bitbucket.
-2. Import into Vercel and add environment variables from `.env.example`.
-3. Configure `CRM_WEBHOOK_URL` so form leads forward directly to your CRM on serverless deployments.
+2. Import into Vercel (`https://vercel.com`) and configure environment variables from `.env.example` (`RESEND_API_KEY`, `LEAD_TO_EMAIL=Touchofferletter16@gmail.com`).
+3. Form submissions route directly through `/api/leads` on your own server in < 1 second.
 4. Configure Google Search Console and verify `/sitemap.xml` and `/robots.txt`.
+
+### Option B — Static GitHub Pages + Your Own Free Google Apps Script (No Third-Party Relays)
+If you stay on GitHub Pages without external form relays (FormSubmit / SilentForms / Web3Forms):
+1. Open `https://script.google.com` signed in as `Touchofferletter16@gmail.com` and create a **New project**.
+2. Paste:
+   ```javascript
+   function doPost(e) {
+     var data = JSON.parse(e.postData.contents || "{}");
+     MailApp.sendEmail({
+       to: "Touchofferletter16@gmail.com",
+       replyTo: data.email || undefined,
+       subject: "New Touch Abroad " + (data.type || "Inquiry") + " — " + (data.fullName || ""),
+       body: [
+         "Full Name: " + (data.fullName || ""),
+         "Email: " + (data.email || ""),
+         "Phone / WhatsApp: " + (data.phone || ""),
+         "Education Level: " + (data.educationLevel || "-"),
+         "Canadian Status: " + (data.statusInCountry || "-"),
+         "Location: " + (data.currentLocation || "-"),
+         "Province: " + (data.province || "-"),
+         "City: " + (data.city || "-"),
+         "Interested Program: " + (data.interestedProgram || "-"),
+         "Consultation Time: " + (data.preferredSlot || "-"),
+         "Message:\n" + (data.message || "-")
+       ].join("\n")
+     });
+     return ContentService.createTextOutput(JSON.stringify({ ok: true, success: true }))
+       .setMimeType(ContentService.MimeType.JSON);
+   }
+   ```
+3. Click **Deploy → New deployment → Web app**, set **Execute as: Me** and **Who has access: Anyone**, copy the Web App URL (`https://script.google.com/macros/s/.../exec`), and set `NEXT_PUBLIC_FORM_ENDPOINT` to that URL.
 
 ## 5. Updating Program, Blog & Contact Details
 Edit [siteData.ts](src/data/siteData.ts) directly to update course details, tuition notes, office hours, Google reviews, SEO blogs, or social profile links.

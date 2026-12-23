@@ -21,6 +21,7 @@ interface LeadFormProps {
 const ADVISOR_EMAIL = "Touchofferletter16@gmail.com";
 const DEFAULT_STATIC_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${ADVISOR_EMAIL}`;
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const SILENTFORMS_ENDPOINT = "https://silentforms.com/api/submit";
 
 const CANADIAN_PROVINCES = [
   "Alberta",
@@ -173,24 +174,34 @@ export function LeadForm({
     const staticMode = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
     const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
     const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
+    const silentFormsKey = process.env.NEXT_PUBLIC_SILENTFORMS_KEY || "";
     const utms = captureUtmParams();
 
     async function dispatchClientEmail(
       referenceId?: string,
-      timeoutMs = 10000
+      timeoutMs = 12000
     ): Promise<{
       sent: boolean;
       activationOrError?: string;
     }> {
       const targetEndpoint =
-        formEndpoint || (web3FormsKey ? WEB3FORMS_ENDPOINT : DEFAULT_STATIC_EMAIL_ENDPOINT);
+        formEndpoint ||
+        (web3FormsKey
+          ? WEB3FORMS_ENDPOINT
+          : silentFormsKey
+          ? SILENTFORMS_ENDPOINT
+          : DEFAULT_STATIC_EMAIL_ENDPOINT);
       const isFormSubmit = targetEndpoint.includes("formsubmit.co");
       const isWeb3Forms = targetEndpoint.includes("web3forms.com");
+      const isSilentForms = targetEndpoint.includes("silentforms.com");
+      const isGoogleAppsScript = targetEndpoint.includes("script.google.com");
 
       let requestBody: BodyInit;
-      const headers: Record<string, string> = {
-        Accept: "application/json",
-      };
+      const headers: Record<string, string> = isGoogleAppsScript
+        ? {}
+        : {
+            Accept: "application/json",
+          };
 
       if (isFormSubmit) {
         const fd = new FormData();
@@ -215,10 +226,12 @@ export function LeadForm({
         fd.append("message", message.trim() || "No additional message");
         if (utms.landingPage) fd.append("landing_page", utms.landingPage);
         requestBody = fd;
-      } else if (isWeb3Forms) {
+      } else if (isWeb3Forms || isSilentForms) {
         headers["Content-Type"] = "application/json";
         requestBody = JSON.stringify({
-          access_key: web3FormsKey,
+          ...(isSilentForms
+            ? { accessKey: silentFormsKey }
+            : { access_key: web3FormsKey }),
           subject: `New Touch Abroad ${type} — ${fullName.trim()}`,
           from_name: "Touch Abroad Website",
           replyto: email.trim(),
@@ -240,8 +253,12 @@ export function LeadForm({
           ...(utms.landingPage ? { landing_page: utms.landingPage } : {}),
         });
       } else {
-        headers["Content-Type"] = "application/json";
+        // Google Apps Script requires text/plain (simple CORS request); custom JSON endpoints use application/json
+        headers["Content-Type"] = isGoogleAppsScript
+          ? "text/plain;charset=utf-8"
+          : "application/json";
         requestBody = JSON.stringify({
+          ...(referenceId ? { id: referenceId } : {}),
           type,
           fullName: fullName.trim(),
           email: email.trim(),
@@ -272,6 +289,7 @@ export function LeadForm({
         const result = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
           success?: boolean | string;
+          status?: string;
           message?: string;
         };
 
@@ -279,6 +297,8 @@ export function LeadForm({
           res.ok &&
           (isFormSubmit
             ? result.success === true || result.success === "true"
+            : isSilentForms
+            ? result.status === "success" || result.success === true
             : result.ok !== false && result.success !== false && result.success !== "false");
 
         if (sentOk) {
@@ -333,8 +353,8 @@ export function LeadForm({
 
     setSubmitting(true);
     try {
-      if (staticMode || formEndpoint || web3FormsKey) {
-        const directResult = await dispatchClientEmail(undefined, 10000);
+      if (staticMode || formEndpoint || web3FormsKey || silentFormsKey) {
+        const directResult = await dispatchClientEmail(undefined, 12000);
         if (directResult.sent) {
           completeConfirmedSubmission();
           return;

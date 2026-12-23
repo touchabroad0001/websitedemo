@@ -179,7 +179,7 @@ export const SITE_DATA: SiteData = {
       location: "Ontario, Canada",
       duration: "Discussed in Consultation",
       durationWeeks: 0,
-      hoursBreakdown: "Live Online Theory + Practical Training + Long-Term Care Co-op",
+      hoursBreakdown: "Live Online Theory + Practical Training + Care Facility Co-op",
       deliveryMode: "Live Online Theory + Practical Labs + Co-op",
       credentialBadge: "NACC Exam Pathway",
       tuitionNote:
@@ -192,10 +192,10 @@ export const SITE_DATA: SiteData = {
         "First Aid and CPR Level C (Intermediate/Standard)",
       ],
       overview:
-        "Designed for students who want to work in long-term care supporting residents who are mostly 65 years of age or older. Helps prepare for the NACC exam and is recognized in every Canadian province except Quebec.",
+        "Designed for students who want to work in care facilities supporting residents who are mostly 65 years of age or older. Helps prepare for the NACC exam and is recognized in every Canadian province except Quebec.",
       highlights: [
         "Live online instruction with structured PDF study material",
-        "Long-term care co-op placement & NACC exam pathway",
+        "Care facility co-op placement & NACC exam pathway",
         "Recognized across every Canadian province except Quebec",
       ],
       scheduleOptions: [],
@@ -209,9 +209,9 @@ export const SITE_DATA: SiteData = {
           detail: "Guided orientation and hands-on skills sessions — details reviewed in consultation.",
         },
         {
-          title: "Co-op Placement in Long-Term Care",
+          title: "Co-op Placement in Care Facilities",
           detail:
-            "Placements are arranged near your postal code. Earlier document submission provides more placement options.",
+            "Placements are arranged near your postal code (retirement homes or other care facilities; placement in a specific type of facility is not guaranteed). Earlier document submission provides more placement options.",
         },
       ],
       eligibility: [
@@ -245,7 +245,7 @@ export const SITE_DATA: SiteData = {
         "Note: Previous students may be contacted to help with a work reference, with no commitment or guarantee.",
       ],
       careerOpportunities: [
-        "Long-Term Care Personal Support Worker (caring for residents mostly 65+)",
+        "Care Facility Personal Support Worker (caring for residents mostly 65+)",
         "NACC-Recognized Support Care Roles (all provinces except Quebec)",
       ],
       imageUrl: "/images/program-psw.jpg",
@@ -704,7 +704,7 @@ export const SITE_DATA: SiteData = {
         "Compare practicum focus, NACC vs. Kroll highlights, and permit eligibility rules before choosing your program.",
       keyTakeaways: [
         "ECEA and Pharmacy Assistant offer online theory with a choice of with-placement or without-placement tracks—making them accessible even outside Ontario.",
-        "PSW combines live online theory, practical training, and long-term care co-op preparation for the NACC exam.",
+        "PSW combines live online theory, practical training, and care facility co-op preparation for the NACC exam.",
         "PSW enforces strict open work-permit validity rules (1.5+ years for PR purposes), whereas ECEA and Pharmacy Assistant accept broader permit statuses.",
       ],
       sections: [
@@ -713,7 +713,7 @@ export const SITE_DATA: SiteData = {
           paragraphs: [
             "Working adults and newcomers across Canada frequently compare ECEA, Pharmacy Assistant, and Personal Support Worker (PSW) because all three pair structured online theory with hands-on placement pathways.",
             "ECEA focuses on early learning and childcare classroom readiness, while Pharmacy Assistant builds retail dispensary fundamentals alongside Kroll software. For both ECEA and Pharmacy Assistant, students can choose between a with-placement or without-placement track—making both programs accessible to learners outside Ontario who cannot complete an in-person placement.",
-            "Personal Support Worker (PSW) blends live online instruction (no recorded sessions) with practical lab preparation and a long-term care co-op—our advisors share full duration and visit details directly during your consultation.",
+            "Personal Support Worker (PSW) blends live online instruction (no recorded sessions) with practical lab preparation and a care facility co-op—our advisors share full duration and visit details directly during your consultation.",
           ],
           links: [
             {
@@ -729,7 +729,7 @@ export const SITE_DATA: SiteData = {
         {
           heading: "Career Focus: NACC Recognition vs. Kroll Dispensary Software",
           paragraphs: [
-            "PSW prepares graduates for the NACC examination (200 multiple-choice questions, 65% pass mark, 3 attempts), recognized in every Canadian province except Quebec for long-term care roles supporting seniors mostly 65+.",
+            "PSW prepares graduates for the NACC examination (200 multiple-choice questions, 65% pass mark, 3 attempts), recognized in every Canadian province except Quebec for care facility roles supporting seniors mostly 65+.",
             "Pharmacy Assistant includes training with Kroll Pharmacy Management Software provided directly through TELUS Health for institutions, while ECEA focuses on classroom readiness for early childhood support roles.",
           ],
           links: [
@@ -810,7 +810,7 @@ export const SITE_DATA: SiteData = {
         {
           heading: "Why Placement Clearances Have Strict 30 to 45 Day Deadlines",
           paragraphs: [
-            "For PSW co-op placements—and for ECEA and Pharmacy Assistant learners choosing the with-placement track—childcare centres, retail pharmacies, and long-term care homes require verified safety and health clearances before confirming a student's start date.",
+            "For PSW co-op placements—and for ECEA and Pharmacy Assistant learners choosing the with-placement track—childcare centres, retail pharmacies, and care facilities require verified safety and health clearances before confirming a student's start date.",
             "Missing your clearance window can delay placement scheduling or limit nearby host site options.",
           ],
         },
@@ -838,7 +838,7 @@ export const SITE_DATA: SiteData = {
         {
           heading: "PSW Co-op Clearance Requirements (Within 45 Days)",
           paragraphs: [
-            "Because PSW involves a long-term care clinical co-op, the clearance list is broader and additional clearance fees vary separately from tuition:",
+            "Because PSW involves a clinical care facility co-op, the clearance list is broader and additional clearance fees vary separately from tuition:",
           ],
           bullets: [
             "Medical examination form",
@@ -1018,7 +1018,7 @@ export const SITE_DATA: SiteData = {
         {
           heading: "Strict Eligibility & Medical Exceptions for PSW",
           paragraphs: [
-            "Because PSW includes long-term care clinical co-ops and NACC standards, it specifically excludes Visitors, closed work permits, dummy work permits, bridging work permits, and work permits valid for less than 1.5 years (for PR purposes).",
+            "Because PSW includes clinical care facility co-ops and NACC standards, it specifically excludes Visitors, closed work permits, dummy work permits, bridging work permits, and work permits valid for less than 1.5 years (for PR purposes).",
             "Language test results (IELTS / PTE / CELPIP) may be expired, provided they are not more than 3 years old, and pregnant applicants are generally ineligible due to vaccine requirements (with breastfeeding applicants evaluated only after doctor consultation).",
           ],
           links: [
