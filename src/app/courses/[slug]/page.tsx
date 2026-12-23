@@ -74,7 +74,7 @@ export default async function CourseDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

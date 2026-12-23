@@ -109,7 +109,7 @@ export default async function ResourceArticlePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
       />
 
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

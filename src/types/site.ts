@@ -150,6 +150,9 @@ export interface LeadRecord {
   phone: string;
   educationLevel?: string;
   statusInCountry?: string;
+  currentLocation?: string;
+  province?: string;
+  city?: string;
   interestedProgram?: string;
   preferredIntake?: string;
   preferredSlot?: string;

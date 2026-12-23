@@ -50,7 +50,6 @@ This archive contains all source files, media assets, GitHub Pages deployment wo
 | `src/components/Footer.tsx` | Midnight-navy footer with white Touch Abroad logo, circular social icons (FB, IG, LI, YT, TT), quick links, programs, and Mississauga office hours. |
 | `src/components/GlassCursor.tsx` | Smooth frosted-glass circular custom desktop cursor. |
 | `src/components/GoogleReviewsSection.tsx` | Auto-sliding infinite marquee of verified Google Reviews (`4.9★ / 384`). |
-| `src/components/HeroSearchBar.tsx` | Homepage hero program keyword search and category filter bar. |
 | `src/components/LeadForm.tsx` | Validated consultation, enquiry, and application form with UTM capture and spam honeypot. |
 | `src/components/Navbar.tsx` | Floating frosted-glass navigation bar with logo, hover dropdown for Programs We Advise, and mobile drawer. |
 | `src/components/ProgramsExplorer.tsx` | Searchable, filterable grid of all 6 Ontario career pathways with unique course thumbnails. |
@@ -63,6 +62,7 @@ This archive contains all source files, media assets, GitHub Pages deployment wo
 | :--- | :--- |
 | `src/data/siteData.ts` | Single source of truth for site config, Mississauga contact details, Google reviews, 6 courses, FAQs, and 6 SEO blog articles. |
 | `src/types/site.ts` | TypeScript interfaces for courses, blog posts, Google reviews, FAQs, leads, and site configuration. |
+| `src/lib/email.ts` | Server-side lead email dispatcher delivering inquiries to `info@touchabroad.ca` via Resend API or FormSubmit. |
 | `src/lib/paths.ts` | Helper resolving `NEXT_PUBLIC_BASE_PATH` for local image assets on subpath deployments such as `/websitedemo`. |
 | `src/lib/storage.ts` | Local `.data/leads.json` persistence and optional CRM webhook forwarding helper. |
 | `src/lib/tracking.ts` | UTM query capture and consent-gated conversion event dispatchers. |

@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { SITE_DATA } from "@/data/siteData";
 import { Reveal } from "@/components/Reveal";
-import { HeroSearchBar } from "@/components/HeroSearchBar";
 import { FlightPathVisual } from "@/components/FlightPathVisual";
 import { ProgramsExplorer } from "@/components/ProgramsExplorer";
 import { AdmissionsJourney } from "@/components/AdmissionsJourney";
@@ -25,24 +24,23 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* B. Hero Section — Admissions Consulting First */}
-      <section className="relative overflow-hidden pb-14 pt-6 sm:pb-20 sm:pt-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/65 shadow-2xl">
-            <div className="grid items-stretch gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-12">
-              <div className="relative z-10 flex flex-col justify-between lg:col-span-7">
+      {/* B. Hero Section — Even Vertical Spacing & Aligned Rail */}
+      <section className="relative w-full pb-12 pt-16 sm:pb-16 sm:pt-22">
+        <div className="relative mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
+          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="relative z-10 flex flex-col justify-between lg:col-span-7">
                 <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-soft-blue/90 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-navy">
                   <PlaneTakeoff className="h-3.5 w-3.5 text-red" aria-hidden="true" />
                   Independent Admissions Consulting • Touch Abroad
                 </div>
 
-                <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] text-navy sm:text-5xl lg:text-[3.35rem]">
+                <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] text-navy sm:text-5xl lg:text-[3.5rem]">
                   Admissions Guidance Built Around{" "}
                   <span className="text-red">Your Dreams.</span>
                 </h1>
 
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-midnight/80 sm:text-lg">
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-midnight/80 sm:text-lg">
                   Work one-on-one with Touch Abroad admissions advisors to compare eligible
                   Ontario career pathways, verify permit and document requirements, and
                   enrol with total clarity.
@@ -64,11 +62,9 @@ export default function HomePage() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
-
-                <HeroSearchBar />
                 </div>
 
-                <FlightPathVisual className="mt-5 hidden w-full opacity-95 lg:block" />
+                <FlightPathVisual className="mt-7 hidden w-full opacity-95 lg:block" />
               </div>
 
               {/* Hero Visual Column — Consultation Session */}
@@ -103,14 +99,20 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            </div>
           </div>
+        </div>
+      </section>
+
+      {/* C. Programs We Guide Students Into */}
+      <section id="programs" className="pb-14 pt-6 sm:pb-20 sm:pt-9">
+        <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
+          <ProgramsExplorer courses={courses} />
         </div>
       </section>
 
       {/* E. Why Touch Abroad Advisory? (Split Layout) */}
       <section className="py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="grid items-center gap-8 rounded-[2rem] border border-silver bg-white p-7 shadow-sm sm:p-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
@@ -232,23 +234,16 @@ export default function HomePage() {
 
       {/* F. Your Admissions Journey (Interactive Flight-Path Roadmap) */}
       <section className="py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
           <Reveal>
             <AdmissionsJourney />
           </Reveal>
         </div>
       </section>
 
-      {/* H. Programs We Guide Students Into */}
-      <section id="programs" className="py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <ProgramsExplorer courses={courses} />
-        </div>
-      </section>
-
       {/* I. Verified Google Reviews */}
       <section id="google-reviews" className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
           <Reveal>
             <GoogleReviewsSection
               profile={db.googleProfile}
@@ -260,7 +255,7 @@ export default function HomePage() {
 
       {/* J. Frequently Asked Questions */}
       <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="mb-8 text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-soft-blue px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-navy">
@@ -281,7 +276,7 @@ export default function HomePage() {
 
       {/* K. Final Conversion Section */}
       <section className="pb-16 pt-8 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-navy via-midnight to-navy px-6 py-12 text-white shadow-2xl sm:px-12 sm:py-16">
               <div className="relative z-10 mx-auto max-w-3xl text-center">

@@ -19,7 +19,7 @@ export default function ContactPage() {
 
   return (
     <div className="pb-24 pt-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
 
         <div className="mb-10 rounded-[2rem] glass-surface p-7 sm:p-10">
@@ -108,7 +108,7 @@ export default function ContactPage() {
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href={`https://wa.me/${cleanWa}`}
+                  href={`https://wa.me/${cleanWa}?text=${encodeURIComponent("Hi")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 text-xs font-semibold text-white hover:bg-navy-light"

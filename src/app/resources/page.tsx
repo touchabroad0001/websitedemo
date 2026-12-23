@@ -63,7 +63,7 @@ export default function ResourcesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Resources" }]} />
 
         <div className="mb-10 rounded-[2rem] glass-surface p-7 sm:p-10">
@@ -150,7 +150,7 @@ export default function ResourcesPage() {
           </div>
         </section>
 
-        <section className="mx-auto mt-16 max-w-4xl">
+        <section className="mx-auto mt-16 max-w-5xl">
           <h2 className="mb-6 text-2xl font-extrabold text-navy sm:text-3xl">
             Frequently Asked Questions
           </h2>

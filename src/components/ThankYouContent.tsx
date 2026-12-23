@@ -29,9 +29,8 @@ export function ThankYouContent() {
         Thank You for Contacting Touch Abroad
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-midnight/80 sm:text-base">
-        We have recorded your submission{program ? ` for ${program}` : ""}. An
-        educational advisor will review your eligibility profile and follow up with
-        personalized program and document guidance.
+        We have received your interest{program ? ` in ${program}` : ""} and will
+        get back to you shortly.
       </p>
 
       {ref && (

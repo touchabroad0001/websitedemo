@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   const db = SITE_DATA;
   return (
     <div className="pb-20 pt-8">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
         <div className="rounded-[2rem] border border-silver bg-white p-7 sm:p-12">
           <h1 className="text-3xl font-extrabold text-navy">Privacy Policy</h1>

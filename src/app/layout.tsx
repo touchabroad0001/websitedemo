@@ -15,6 +15,8 @@ import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import { GlassCursor } from "@/components/GlassCursor";
+import { InteractiveBackground } from "@/components/InteractiveBackground";
+import { InteraktChatWidget } from "@/components/InteraktChatWidget";
 import { assetPath } from "@/lib/paths";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -86,20 +88,24 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <InteractiveBackground />
         <Navbar courses={courses} />
-        <main id="main-content" className="min-h-[70vh] pt-24 sm:pt-28">
+        <main id="main-content" className="relative z-10 min-h-[70vh] pt-24 sm:pt-28">
           {children}
         </main>
-        <Footer
-          siteConfig={siteConfig}
-          googleProfile={googleProfile}
-          courses={courses}
-        />
+        <div className="relative z-10">
+          <Footer
+            siteConfig={siteConfig}
+            googleProfile={googleProfile}
+            courses={courses}
+          />
+        </div>
         <FloatingActions
           phone={siteConfig.phone}
           whatsappNumber={siteConfig.whatsappNumber}
         />
         <ConsentAnalytics />
+        <InteraktChatWidget />
         <GlassCursor />
       </body>
     </html>

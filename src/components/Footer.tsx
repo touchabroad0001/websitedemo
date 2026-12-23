@@ -71,7 +71,7 @@ export function Footer({
 
   return (
     <footer className="border-t border-silver bg-midnight pb-24 text-white lg:pb-20">
-      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+      <div className="mx-auto max-w-[1640px] px-4 pt-14 sm:px-6 lg:px-10">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="pb-20 pt-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-[1640px] px-4 sm:px-6 lg:px-10">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
 
         <section className="overflow-hidden rounded-[2rem] glass-surface p-7 sm:p-12">

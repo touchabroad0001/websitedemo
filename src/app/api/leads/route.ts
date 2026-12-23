@@ -1,11 +1,11 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { sendLeadEmail } from "@/lib/email";
 import { saveLeadRecord } from "@/lib/storage";
 import {
   checkRateLimit,
-  isValidEmail,
-  isValidPhone,
   sanitizeText,
+  validateLeadFields,
 } from "@/lib/validation";
 import type { LeadRecord, LeadType } from "@/types/site";
 
@@ -36,22 +36,41 @@ export async function POST(req: Request) {
     const fullName = sanitizeText(body.fullName, 120);
     const email = sanitizeText(body.email, 160).toLowerCase();
     const phone = sanitizeText(body.phone, 40);
+    const educationLevel = sanitizeText(body.educationLevel, 100);
+    const statusInCountry = sanitizeText(body.statusInCountry, 100);
+    const currentLocation = sanitizeText(body.currentLocation, 100);
+    const province =
+      currentLocation === "Inside Ontario"
+        ? "Ontario"
+        : currentLocation === "Outside Ontario (within Canada)"
+        ? sanitizeText(body.province, 100)
+        : "";
+    const city =
+      currentLocation === "Inside Ontario" ||
+      currentLocation === "Outside Ontario (within Canada)"
+        ? sanitizeText(body.city, 120)
+        : "";
+    const interestedProgram = sanitizeText(body.interestedProgram, 160);
+    const preferredSlot = sanitizeText(body.preferredSlot, 100);
 
-    if (fullName.length < 2) {
+    const fieldErrors = validateLeadFields({
+      type,
+      fullName,
+      email,
+      phone,
+      educationLevel,
+      statusInCountry,
+      currentLocation,
+      province,
+      city,
+      interestedProgram,
+      preferredSlot,
+    });
+
+    const firstError = Object.values(fieldErrors)[0];
+    if (firstError) {
       return NextResponse.json(
-        { ok: false, error: "Please enter your full name." },
-        { status: 400 }
-      );
-    }
-    if (!isValidEmail(email)) {
-      return NextResponse.json(
-        { ok: false, error: "Please enter a valid email address." },
-        { status: 400 }
-      );
-    }
-    if (!isValidPhone(phone)) {
-      return NextResponse.json(
-        { ok: false, error: "Please enter a valid phone or WhatsApp number." },
+        { ok: false, error: firstError, fieldErrors },
         { status: 400 }
       );
     }
@@ -62,11 +81,14 @@ export async function POST(req: Request) {
       fullName,
       email,
       phone,
-      educationLevel: sanitizeText(body.educationLevel, 100) || undefined,
-      statusInCountry: sanitizeText(body.statusInCountry, 100) || undefined,
-      interestedProgram: sanitizeText(body.interestedProgram, 160) || undefined,
+      educationLevel: educationLevel || undefined,
+      statusInCountry: statusInCountry || undefined,
+      currentLocation: currentLocation || undefined,
+      province: province || undefined,
+      city: city || undefined,
+      interestedProgram: interestedProgram || undefined,
       preferredIntake: sanitizeText(body.preferredIntake, 100) || undefined,
-      preferredSlot: sanitizeText(body.preferredSlot, 100) || undefined,
+      preferredSlot: preferredSlot || undefined,
       message: sanitizeText(body.message, 1500) || undefined,
       utmSource: sanitizeText(body.utmSource, 100) || undefined,
       utmMedium: sanitizeText(body.utmMedium, 100) || undefined,
@@ -78,6 +100,8 @@ export async function POST(req: Request) {
     };
 
     await saveLeadRecord(lead);
+
+    const emailResult = await sendLeadEmail(lead);
 
     const webhookUrl = process.env.CRM_WEBHOOK_URL;
     if (webhookUrl) {
@@ -97,7 +121,15 @@ export async function POST(req: Request) {
       }
     }
 
-    return NextResponse.json({ ok: true, id: lead.id }, { status: 201 });
+    return NextResponse.json(
+      {
+        ok: true,
+        id: lead.id,
+        emailed: emailResult.sent,
+        emailMessage: emailResult.detail,
+      },
+      { status: 201 }
+    );
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request payload." },

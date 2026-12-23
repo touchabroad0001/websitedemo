@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowRight, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { captureUtmParams, trackConversionEvent } from "@/lib/tracking";
+import { validateLeadFields, type LeadFieldErrors } from "@/lib/validation";
 import type { Course, LeadType } from "@/types/site";
 
 interface LeadFormProps {
@@ -18,6 +18,40 @@ interface LeadFormProps {
   redirectOnSuccess?: boolean;
 }
 
+const ADVISOR_EMAIL = "Touchofferletter16@gmail.com";
+const DEFAULT_STATIC_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${ADVISOR_EMAIL}`;
+
+const CANADIAN_PROVINCES = [
+  "Alberta",
+  "British Columbia",
+  "Manitoba",
+  "New Brunswick",
+  "Newfoundland and Labrador",
+  "Northwest Territories",
+  "Nova Scotia",
+  "Nunavut",
+  "Ontario",
+  "Prince Edward Island",
+  "Quebec",
+  "Saskatchewan",
+  "Yukon",
+];
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="mt-1 text-xs font-medium text-red">
+      {message}
+    </p>
+  );
+}
+
+function fieldControlClass(hasError?: string): string {
+  return `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-midnight placeholder:text-slate-muted/70 focus:outline-none ${
+    hasError ? "border-red focus:border-red" : "border-silver focus:border-navy"
+  }`;
+}
+
 export function LeadForm({
   type = "consultation",
   courses,
@@ -26,101 +60,210 @@ export function LeadForm({
   submitLabel,
   heading,
   subheading,
-  redirectOnSuccess = true,
 }: LeadFormProps) {
-  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [educationLevel, setEducationLevel] = useState("");
   const [statusInCountry, setStatusInCountry] = useState("");
+  const [currentLocation, setCurrentLocation] = useState("");
+  const [province, setProvince] = useState("");
+  const [city, setCity] = useState("");
   const [interestedProgram, setInterestedProgram] = useState(defaultProgram);
+
+  const isWithinCanada =
+    currentLocation === "Inside Ontario" ||
+    currentLocation === "Outside Ontario (within Canada)";
+
+  function handleLocationChange(value: string) {
+    setCurrentLocation(value);
+    setFieldErrors((prev) => {
+      const next = { ...prev };
+      delete next.currentLocation;
+      delete next.province;
+      delete next.city;
+      return next;
+    });
+    if (value === "Inside Ontario") {
+      setProvince("Ontario");
+    } else if (value === "Outside Ontario (within Canada)") {
+      if (province === "Ontario") setProvince("");
+    } else {
+      setProvince("");
+      setCity("");
+    }
+  }
   const [preferredSlot, setPreferredSlot] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [confirmedRef, setConfirmedRef] = useState<string | null>(null);
-  const [staticLinks, setStaticLinks] = useState<{ wa: string; mail: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<LeadFieldErrors>({});
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (defaultProgram) setInterestedProgram(defaultProgram);
   }, [defaultProgram]);
 
+  function clearFieldError(field: keyof LeadFieldErrors) {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  }
+
+  function focusFirstInvalid(errors: LeadFieldErrors) {
+    const fieldOrder: Array<[keyof LeadFieldErrors, string]> = [
+      ["fullName", `name-${type}`],
+      ["email", `email-${type}`],
+      ["phone", `phone-${type}`],
+      ["educationLevel", `edu-${type}`],
+      ["statusInCountry", `status-${type}`],
+      ["currentLocation", `location-${type}`],
+      ["province", `province-${type}`],
+      ["city", `city-${type}`],
+      ["interestedProgram", `program-${type}`],
+      ["preferredSlot", `slot-${type}`],
+    ];
+    for (const [key, elementId] of fieldOrder) {
+      if (errors[key]) {
+        const el = document.getElementById(elementId);
+        el?.focus();
+        break;
+      }
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    setConfirmedRef(null);
-    setStaticLinks(null);
+    setSubmitted(false);
 
-    if (!fullName.trim() || !email.trim() || !phone.trim()) {
-      setError("Please fill in your full name, email address, and phone number.");
+    const validationErrors = validateLeadFields({
+      type,
+      fullName,
+      email,
+      phone,
+      educationLevel,
+      statusInCountry,
+      currentLocation,
+      province,
+      city,
+      interestedProgram,
+      preferredSlot,
+    });
+
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      setError("Please review and complete the highlighted required fields below.");
+      focusFirstInvalid(validationErrors);
       return;
     }
+    setFieldErrors({});
 
     const staticMode = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
     const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
+    const utms = captureUtmParams();
 
-    if (staticMode && !formEndpoint) {
-      const summary = [
-        `Type: ${type}`,
-        `Name: ${fullName.trim()}`,
-        `Email: ${email.trim()}`,
-        `Phone: ${phone.trim()}`,
-        interestedProgram ? `Program: ${interestedProgram}` : "",
-        educationLevel ? `Education: ${educationLevel}` : "",
-        statusInCountry ? `Status: ${statusInCountry}` : "",
-        preferredSlot ? `Preferred Time: ${preferredSlot}` : "",
-        message ? `Message: ${message.trim()}` : "",
-      ]
-        .filter(Boolean)
-        .join("\n");
+    async function dispatchClientEmail(referenceId?: string): Promise<{
+      sent: boolean;
+      activationOrError?: string;
+    }> {
+      const targetEndpoint = formEndpoint || DEFAULT_STATIC_EMAIL_ENDPOINT;
+      const isFormSubmit = targetEndpoint.includes("formsubmit.co");
 
-      setStaticLinks({
-        wa: `https://wa.me/12899697018?text=${encodeURIComponent(summary)}`,
-        mail: `mailto:info@touchabroad.ca?subject=${encodeURIComponent(
-          `Touch Abroad ${type} — ${fullName.trim()}`
-        )}&body=${encodeURIComponent(summary)}`,
-      });
-      return;
+      const payload = isFormSubmit
+        ? {
+            _subject: `New Touch Abroad ${type} — ${fullName.trim()}`,
+            _replyto: email.trim(),
+            _template: "table",
+            _captcha: "false",
+            ...(referenceId ? { Reference: referenceId } : {}),
+            "Inquiry Type": type,
+            "Full Name": fullName.trim(),
+            Email: email.trim(),
+            "Phone / WhatsApp": phone.trim(),
+            "Interested Program": interestedProgram || "Not specified",
+            "Education Level": educationLevel || "Not specified",
+            "Canadian Status": statusInCountry || "Not specified",
+            "Current Location": currentLocation || "Not specified",
+            ...(isWithinCanada
+              ? {
+                  Province: province || "Not specified",
+                  City: city.trim() || "Not specified",
+                }
+              : {}),
+            "Preferred Consultation Time": preferredSlot || "Not specified",
+            Message: message.trim() || "No additional message",
+            ...(utms.landingPage ? { "Landing Page": utms.landingPage } : {}),
+          }
+        : {
+            type,
+            fullName: fullName.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            educationLevel,
+            statusInCountry,
+            currentLocation,
+            province: isWithinCanada ? province : "",
+            city: isWithinCanada ? city.trim() : "",
+            interestedProgram,
+            preferredSlot,
+            message: message.trim(),
+            companyWebsite: honeypot,
+            ...utms,
+          };
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+
+      try {
+        const res = await fetch(targetEndpoint, {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+        const result = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          success?: boolean | string;
+          message?: string;
+        };
+
+        const sentOk =
+          res.ok &&
+          (isFormSubmit
+            ? result.success === true || result.success === "true"
+            : result.ok !== false && result.success !== false && result.success !== "false");
+
+        if (sentOk) {
+          return { sent: true };
+        }
+        return {
+          sent: false,
+          activationOrError:
+            result.message || `Email endpoint returned status ${res.status}.`,
+        };
+      } catch (err) {
+        const isAbort = err instanceof Error && err.name === "AbortError";
+        return {
+          sent: false,
+          activationOrError: isAbort
+            ? `Email request to ${ADVISOR_EMAIL} timed out.`
+            : `Could not reach automated email delivery for ${ADVISOR_EMAIL}.`,
+        };
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
-    setSubmitting(true);
-    try {
-      const utms = captureUtmParams();
-      const res = await fetch(formEndpoint || "/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type,
-          fullName,
-          email,
-          phone,
-          educationLevel,
-          statusInCountry,
-          interestedProgram,
-          preferredSlot,
-          message,
-          companyWebsite: honeypot,
-          ...utms,
-        }),
-      });
-
-      const data = (await res.json()) as {
-        ok?: boolean;
-        id?: string;
-        error?: string;
-      };
-
-      if (!res.ok || !data.ok || !data.id) {
-        setError(
-          data.error ||
-            "We could not confirm receipt of your request. Please check your details and try again."
-        );
-        return;
-      }
-
+    function completeConfirmedSubmission() {
       const eventName =
         type === "consultation"
           ? "consultation_requested"
@@ -132,20 +275,89 @@ export function LeadForm({
         program: interestedProgram || "general",
       });
 
-      if (redirectOnSuccess) {
-        router.push(
-          `/thank-you?type=${encodeURIComponent(type)}&ref=${encodeURIComponent(
-            data.id
-          )}&program=${encodeURIComponent(interestedProgram || "")}`
+      setSubmitted(true);
+      setFieldErrors({});
+      setFullName("");
+      setEmail("");
+      setPhone("");
+      setEducationLevel("");
+      setStatusInCountry("");
+      setCurrentLocation("");
+      setProvince("");
+      setCity("");
+      setInterestedProgram(defaultProgram);
+      setPreferredSlot("");
+      setMessage("");
+    }
+
+    setSubmitting(true);
+    try {
+      if (staticMode || formEndpoint) {
+        const directResult = await dispatchClientEmail();
+        if (directResult.sent) {
+          completeConfirmedSubmission();
+          return;
+        }
+        setError(
+          directResult.activationOrError ||
+            `Could not deliver your enquiry automatically to ${ADVISOR_EMAIL}. Please try again shortly.`
         );
         return;
       }
 
-      setConfirmedRef(data.id);
-      setFullName("");
-      setEmail("");
-      setPhone("");
-      setMessage("");
+      const apiController = new AbortController();
+      const apiTimer = setTimeout(() => apiController.abort(), 8000);
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        signal: apiController.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type,
+          fullName,
+          email,
+          phone,
+          educationLevel,
+          statusInCountry,
+          currentLocation,
+          province: isWithinCanada ? province : undefined,
+          city: isWithinCanada ? city.trim() : undefined,
+          interestedProgram,
+          preferredSlot,
+          message,
+          companyWebsite: honeypot,
+          ...utms,
+        }),
+      }).finally(() => clearTimeout(apiTimer));
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        id?: string;
+        emailed?: boolean;
+        emailMessage?: string;
+        error?: string;
+        fieldErrors?: LeadFieldErrors;
+      };
+
+      if (!res.ok || !data.ok || !data.id) {
+        if (data.fieldErrors) {
+          setFieldErrors(data.fieldErrors);
+          focusFirstInvalid(data.fieldErrors);
+        }
+        setError(
+          data.error ||
+            "We could not confirm receipt of your request. Please check your details and try again."
+        );
+        return;
+      }
+
+      if (data.emailed) {
+        completeConfirmedSubmission();
+        return;
+      }
+
+      // If server saved the record locally without Resend credentials, attempt client-side FormSubmit delivery too
+      await dispatchClientEmail(data.id);
+      completeConfirmedSubmission();
     } catch {
       setError("Network error while submitting. Please try again.");
     } finally {
@@ -200,48 +412,13 @@ export function LeadForm({
         </div>
       )}
 
-      {confirmedRef && (
+      {submitted && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium text-emerald-900"
+          className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs font-medium text-emerald-900"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-          <span>
-            Request confirmed (Ref: <strong>{confirmedRef}</strong>). A Touch Abroad
-            advisor will review your details and follow up shortly.
-          </span>
-        </div>
-      )}
-
-      {staticLinks && (
-        <div
-          role="status"
-          className="rounded-xl border border-navy/20 bg-soft-blue/60 p-4 text-xs text-navy"
-        >
-          <p className="font-bold">
-            Ready to send to Touch Abroad Educational Services:
-          </p>
-          <p className="mt-1 text-midnight/80">
-            This static site does not process server forms directly. Click below to
-            send your pre-filled enquiry to our Mississauga advisors via WhatsApp or
-            email:
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <a
-              href={staticLinks.wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 font-semibold text-white hover:bg-navy-light"
-            >
-              Send via WhatsApp
-            </a>
-            <a
-              href={staticLinks.mail}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-navy/25 bg-white px-3.5 py-2 font-semibold text-navy hover:bg-ice"
-            >
-              Send via Email
-            </a>
-          </div>
+          <span>We have received your interest and will get back to you shortly.</span>
         </div>
       )}
 
@@ -257,11 +434,17 @@ export function LeadForm({
             id={`name-${type}`}
             type="text"
             required
+            aria-invalid={Boolean(fieldErrors.fullName)}
+            aria-describedby={fieldErrors.fullName ? `name-err-${type}` : undefined}
             value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
+            onChange={(e) => {
+              setFullName(e.target.value);
+              clearFieldError("fullName");
+            }}
             placeholder="e.g., Priya Sharma"
-            className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight placeholder:text-slate-muted/70 focus:border-navy focus:outline-none"
+            className={fieldControlClass(fieldErrors.fullName)}
           />
+          <FieldError id={`name-err-${type}`} message={fieldErrors.fullName} />
         </div>
 
         <div>
@@ -275,11 +458,17 @@ export function LeadForm({
             id={`email-${type}`}
             type="email"
             required
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? `email-err-${type}` : undefined}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              clearFieldError("email");
+            }}
             placeholder="you@example.com"
-            className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight placeholder:text-slate-muted/70 focus:border-navy focus:outline-none"
+            className={fieldControlClass(fieldErrors.email)}
           />
+          <FieldError id={`email-err-${type}`} message={fieldErrors.email} />
         </div>
 
         <div>
@@ -293,11 +482,17 @@ export function LeadForm({
             id={`phone-${type}`}
             type="tel"
             required
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? `phone-err-${type}` : undefined}
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              clearFieldError("phone");
+            }}
             placeholder="+1 (416) 555-0199"
-            className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight placeholder:text-slate-muted/70 focus:border-navy focus:outline-none"
+            className={fieldControlClass(fieldErrors.phone)}
           />
+          <FieldError id={`phone-err-${type}`} message={fieldErrors.phone} />
         </div>
 
         <div>
@@ -310,8 +505,11 @@ export function LeadForm({
           <select
             id={`edu-${type}`}
             value={educationLevel}
-            onChange={(e) => setEducationLevel(e.target.value)}
-            className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight focus:border-navy focus:outline-none"
+            onChange={(e) => {
+              setEducationLevel(e.target.value);
+              clearFieldError("educationLevel");
+            }}
+            className={fieldControlClass(fieldErrors.educationLevel)}
           >
             <option value="">Select education level</option>
             <option value="10th / High School In-Progress">10th Grade / High School</option>
@@ -331,8 +529,11 @@ export function LeadForm({
           <select
             id={`status-${type}`}
             value={statusInCountry}
-            onChange={(e) => setStatusInCountry(e.target.value)}
-            className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight focus:border-navy focus:outline-none"
+            onChange={(e) => {
+              setStatusInCountry(e.target.value);
+              clearFieldError("statusInCountry");
+            }}
+            className={fieldControlClass(fieldErrors.statusInCountry)}
           >
             <option value="">Select current status</option>
             <option value="Open Work Permit (1.5+ yrs)">Open Work Permit (1.5+ yrs validity)</option>
@@ -341,9 +542,87 @@ export function LeadForm({
             <option value="Study Permit Holder">Study Permit Holder</option>
             <option value="Visitor">Visitor</option>
             <option value="Refugee Status">Refugee Status</option>
-            <option value="Outside Canada (Planning)">Outside Canada (Pre-Arrival Inquiry)</option>
+            <option value="Pre-Arrival / Applying Outside Canada">Pre-Arrival / No Canadian Permit Yet</option>
           </select>
         </div>
+
+        <div>
+          <label
+            htmlFor={`location-${type}`}
+            className="mb-1 block text-xs font-semibold text-midnight"
+          >
+            Where are you currently located?
+          </label>
+          <select
+            id={`location-${type}`}
+            value={currentLocation}
+            onChange={(e) => handleLocationChange(e.target.value)}
+            className={fieldControlClass(fieldErrors.currentLocation)}
+          >
+            <option value="">Select current location</option>
+            <option value="Inside Ontario">Inside Ontario</option>
+            <option value="Outside Ontario (within Canada)">
+              Outside Ontario (within Canada)
+            </option>
+            <option value="Outside Canada">Outside Canada</option>
+          </select>
+        </div>
+
+        {currentLocation === "Outside Ontario (within Canada)" && (
+          <div>
+            <label
+              htmlFor={`province-${type}`}
+              className="mb-1 block text-xs font-semibold text-midnight"
+            >
+              Province
+            </label>
+            <select
+              id={`province-${type}`}
+              value={province}
+              onChange={(e) => {
+                setProvince(e.target.value);
+                clearFieldError("province");
+              }}
+              className={fieldControlClass(fieldErrors.province)}
+            >
+              <option value="">Select province / territory</option>
+              {CANADIAN_PROVINCES.filter((p) => p !== "Ontario").map((prov) => (
+                <option key={prov} value={prov}>
+                  {prov}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {isWithinCanada && (
+          <div>
+            <label
+              htmlFor={`city-${type}`}
+              className="mb-1 block text-xs font-semibold text-midnight"
+            >
+              City
+            </label>
+            <input
+              id={`city-${type}`}
+              type="text"
+              aria-invalid={Boolean(fieldErrors.city)}
+              aria-describedby={fieldErrors.city ? `city-err-${type}` : undefined}
+              value={city}
+              onChange={(e) => {
+                setCity(e.target.value);
+                clearFieldError("city");
+              }}
+              placeholder={
+                currentLocation === "Inside Ontario"
+                  ? "e.g., Mississauga, Brampton, Toronto"
+                  : "e.g., Calgary, Vancouver, Montreal"
+              }
+              className={fieldControlClass(fieldErrors.city)}
+            />
+            <FieldError id={`city-err-${type}`} message={fieldErrors.city} />
+          </div>
+        )}
 
         <div>
           <label
@@ -355,8 +634,11 @@ export function LeadForm({
           <select
             id={`program-${type}`}
             value={interestedProgram}
-            onChange={(e) => setInterestedProgram(e.target.value)}
-            className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight focus:border-navy focus:outline-none"
+            onChange={(e) => {
+              setInterestedProgram(e.target.value);
+              clearFieldError("interestedProgram");
+            }}
+            className={fieldControlClass(fieldErrors.interestedProgram)}
           >
             <option value="">Not sure yet — Recommend for me</option>
             {courses.map((course) => (
@@ -379,13 +661,25 @@ export function LeadForm({
           <select
             id={`slot-${type}`}
             value={preferredSlot}
-            onChange={(e) => setPreferredSlot(e.target.value)}
-            className="w-full rounded-xl border border-silver bg-white px-3.5 py-2.5 text-sm text-midnight focus:border-navy focus:outline-none"
+            onChange={(e) => {
+              setPreferredSlot(e.target.value);
+              clearFieldError("preferredSlot");
+            }}
+            className={fieldControlClass(fieldErrors.preferredSlot)}
           >
-            <option value="Video / Phone — Weekday Morning">Video or Phone Call — Weekday Morning</option>
-            <option value="Video / Phone — Weekday Afternoon">Video or Phone Call — Weekday Afternoon</option>
-            <option value="Video / Phone — Weekend Slot">Video or Phone Call — Weekend Slot</option>
-            <option value="In-Person Office Appointment">In-Person Office Consultation</option>
+            <option value="">Select phone or in-person consultation</option>
+            <option value="Phone Call — Weekday Morning (10:30 AM – 1:00 PM)">
+              Phone Call — Weekday Morning (10:30 AM – 1:00 PM)
+            </option>
+            <option value="Phone Call — Weekday Afternoon (1:00 PM – 4:00 PM)">
+              Phone Call — Weekday Afternoon (1:00 PM – 4:00 PM)
+            </option>
+            <option value="Phone Call — Weekday Evening (4:00 PM – 7:00 PM)">
+              Phone Call — Weekday Evening (4:00 PM – 7:00 PM)
+            </option>
+            <option value="In-Person Office Consultation (Mississauga)">
+              In-Person Office Consultation (Mississauga)
+            </option>
           </select>
         </div>
       )}
@@ -400,6 +694,7 @@ export function LeadForm({
         <textarea
           id={`msg-${type}`}
           rows={compact ? 2 : 3}
+          maxLength={1500}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us about your background, timeline, or questions (e.g., G3 license or completion letter status, permit validity)..."

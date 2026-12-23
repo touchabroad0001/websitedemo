@@ -76,7 +76,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     checklist: [
       "Submit organized enrolment forms, status proof, and academic transcripts",
       "Plan VSC, CPR Level C & Mask Fit within 30–40 days (ECEA / Pharmacy)",
-      "Schedule medical exam, Ontario-only VSC & N95 fit within 45 days (PSW)",
+      "Schedule a medical examination and submit an Ontario-only Vulnerable Sector Check (VSC), N95 fit test certificate, and CPR & First Aid certificate within 45 days.",
     ],
     ctaLabel: "View Clearance Guides",
     ctaHref: "/resources/practicum-clearance-checklist-vsc-cpr-mask-fit",

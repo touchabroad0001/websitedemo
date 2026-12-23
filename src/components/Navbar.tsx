@@ -30,7 +30,7 @@ export function Navbar({
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6">
+      <div className="mx-auto max-w-[1640px] px-3 pt-3 sm:px-6 lg:px-10">
         <nav
           aria-label="Primary navigation"
           className="glass-nav pointer-events-auto flex items-center justify-between rounded-2xl px-3 py-1.5 sm:px-5"
